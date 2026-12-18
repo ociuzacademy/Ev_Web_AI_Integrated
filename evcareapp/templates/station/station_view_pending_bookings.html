@@ -1,0 +1,61 @@
+{% extends 'station/station_home.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">My Station Booking Details</h2>
+        
+        <!-- Date and type selection form -->
+        {% comment %} <form action="{% url 'station_view_pending_bookings' %}" method="get" class="mb-4">
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="date" name="date" class="form-control" placeholder="Choose Date">
+                </div>
+               
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+        </form> {% endcomment %}
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Station Name</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>User Name</th>
+                        <th>Time Slots</th>
+                        <th>Total Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for datetime, group_info in grouped_bookings.items %}
+                        <tr>
+                            <td>{{ datetime }}</td>
+                            <td>{{ group_info.station_name }}</td>
+                            <td>{{ group_info.status }}</td>
+                            <td>{{ group_info.date }}</td>
+                            <td>{{ group_info.user_names }}</td>
+                            {% comment %} <td>{{ group_info.chargertype }}</td> {% endcomment %}
+                            <td>
+                                <ul class="list-group">
+                                    {% for booking in group_info.bookings %}
+                                        <li class="list-group-item">{{ booking.timeslot.timeslot }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+                            <td>${{ group_info.total_price }}</td>
+                            <td><a href="{% url 'station_complete_bookings' datetime %}" 
+   class="btn btn-success">
+   Charging Completed
+</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'admin/admin_home.html' %}
+
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h1 class="mb-5">Service Details</h1>
+        </div>
+
+        <div class="row g-4">
+            <div class="container-fluid py-5">
+                <div class="container">
+                    <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
+                    </div>
+                    <div class="row g-25">
+                        <div class="col-lg-12 wow fadeIn" data-wow-delay="0.1s">
+                            <div class="wow fadeIn" data-wow-delay="0.3s">
+                                <form action="" method="post">
+                                    {% csrf_token %}
+                                    <table class="table table-bordered table-hover" style="color: black;">
+                                        <thead class="thead-dark">
+                                            <tr>
+                                                <th>Sl.No.</th>
+                                                <th>Name</th>
+                                                <th>Image</th>
+                                                <th>Email</th>
+                                                <th>Address</th>
+                                                <th>Contact Number</th>
+                                                <th>Place</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for x in data %}
+                                            <tr>
+                                                <td>{{ forloop.counter }}</td>
+                                                <td>{{ x.name }}</td>
+                                                <td><img src="{{ x.image.url }}" class="img-fluid rounded-circle" alt="{{ x.name }}" style="max-width: 150px;"></td>
+                                                <td>{{ x.email }}</td>
+                                                <td>{{ x.adrs }}</td>
+                                                <td>{{ x.phn }}</td>
+                                                <td>{{ x.plc }}</td>
+                                                <td>
+                                                    <a href="/admin_approve_service/?id={{ x.id }}" class="btn btn-success">Approve</a>
+                                                    <a href="/admin_reject_service/?id={{ x.id }}" class="btn btn-danger">Reject</a>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="8" class="text-center">
+                                                    <h5>Not Found...</h5>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .table th,
+    .table td {
+        border: 1px solid #dee2e6;
+        padding: 10px;
+        text-align: left;
+    }
+</style>
+
+{% endblock %}

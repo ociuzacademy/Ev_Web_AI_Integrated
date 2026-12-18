@@ -1,0 +1,86 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+
+<!-- Header -->
+<div class="container-fluid bg-primary hero-header mb-5">
+    <div class="container text-center">
+        <h1 class="display-4 text-white mb-3 animated slideInDown">
+            My Orders
+        </h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+
+        {% for x in data %}
+
+        <div class="col-lg-6 col-md-12 mb-4">
+            <div class="card shadow h-100">
+                <div class="row g-0 align-items-center">
+
+                    <!-- Product Image -->
+                    <div class="col-md-5 text-center p-3">
+                        <img src="{{ x.product_id.image.url }}" 
+                             class="img-fluid rounded"
+                             style="height:200px; object-fit:cover;">
+                    </div>
+
+                    <!-- Details -->
+                    <div class="col-md-7">
+                        <div class="card-body">
+
+                            <h5 class="card-title mb-2">
+                                {{ x.product_id.name }}
+                            </h5>
+
+                            <p class="mb-1">
+                                <strong>Quantity:</strong> {{ x.cart_id.quantity }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Price:</strong> ₹{{ x.product_id.price }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Total:</strong> 
+                                ₹{{ x.product_id.price|floatformat:2|add:"0"|floatformat }} 
+                                × {{ x.cart_id.quantity }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Order Date:</strong> {{ x.date }}
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>Status:</strong> 
+                                <span class="badge bg-info">
+                                    {{ x.order_status }}
+                                </span>
+                            </p>
+
+                            <!-- Feedback Button -->
+                            {% if x.order_status == "Delivered" %}
+                            <a href="/user_add_feedback/?id={{x.product_id.id}}" 
+                               class="btn btn-success btn-sm">
+                                Give Feedback
+                            </a>
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+        <div class="text-center py-5">
+            <h5 class="text-muted">No Orders Found 😔</h5>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

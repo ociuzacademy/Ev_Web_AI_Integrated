@@ -1,0 +1,85 @@
+{% extends 'franchise/investor_home.html' %}
+{% block content %}
+  <div class="investments-container">
+    <h1>My  Investments</h1>
+
+    {% if investments %}
+      <table class="investments-table">
+        <thead>
+          <tr>
+            <th>Station Name</th>
+            <th>Date of Investment</th>
+            <th>Time Period</th>
+            <th>Maturity Date</th>
+            <th>Amount</th>
+            <!-- <th>Estimated Balance after time period</th> -->
+            {% comment %} <th>Pay Status</th> {% endcomment %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for investment in investments %}
+            <tr>
+              <td>{{ investment.station.name }}</td>
+              <td>{{ investment.date }}</td>
+              <td>{{ investment.time_period }} months</td>
+              <td>{{ investment.maturity_date }} months</td>
+              <td>₹{{ investment.amount }}</td>
+              <!-- <td>₹{{ investment.estimated_balance }}</td> -->
+              {% comment %} <td>
+                <span class="{% if investment.pay_status == 'paid' %}paid{% else %}pending{% endif %}">
+                  {{ investment.pay_status }}
+                </span>
+              </td> {% endcomment %}
+              
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No investments found for this investor.</p>
+    {% endif %}
+  </div>
+
+  <style>
+    /* Add these styles to your CSS file or within a <style> tag in your HTML */
+    .investments-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .investments-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .investments-table th, .investments-table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .investments-table th {
+      background-color: #f2f2f2;
+    }
+
+    .investments-table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .investments-table tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    .paid {
+      color: #28a745;
+      font-weight: bold;
+    }
+
+    .pending {
+      color: #dc3545;
+      font-weight: bold;
+    }
+  </style>
+{% endblock %}

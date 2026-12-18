@@ -1,0 +1,35 @@
+{% extends 'station/station_home.html' %}
+
+{% block content %}
+  <div class="container mt-5">
+    <h1>Profit Details</h1>
+
+    <form method="post" action="/station_add_profit/" class="needs-validation" novalidate>
+      {% csrf_token %}
+
+      <!-- Profit Percentage -->
+      <div class="mb-3">
+        <label for="profit_percentage" class="form-label">Profit Percentage:</label>
+        <input type="number" name="profit_percentage" class="form-control" step="0.01" required value="{{ profit.profit_percentage | default:'0.0' }}">
+        <div class="invalid-feedback">Please enter the profit percentage.</div>
+      </div>
+
+      <!-- Add more form fields as needed -->
+
+      <!-- Submit button -->
+      <button type="submit" class="btn btn-primary">Save Profit Details</button>
+    </form>
+  </div>
+
+  {% comment %} <style>
+    /* Custom styles */
+    .container {
+      max-width: 600px;
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px; /* Adjust the value as needed */
+    }
+  </style> {% endcomment %}
+{% endblock %}

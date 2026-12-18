@@ -1,0 +1,39 @@
+{% extends 'user/user_home.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">My Station Booking Details</h2>
+
+        <div class="user-details">
+            <p class="mb-4"><strong>User Name:</strong> {{ user.name }}</p>
+            <!-- Add other user-related fields as needed -->
+        </div>
+        
+        {% for datetime, group_info in grouped_bookings.items %}
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h3 class="card-title">Booking ID: {{ datetime }}</h3>
+                    <h4 class="card-subtitle mb-2">Station: {{ group_info.station_name }}</h4>
+                    <h4 class="card-subtitle mb-2">Status: {{ group_info.status }}</h4>
+                    <h4 class="card-subtitle mb-2">Date: {{ group_info.date }}</h4>
+                </div>
+                <div class="card-body bg-light"> <!-- Add bg-light class for slightly gray background -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 class="mb-3">Time Slots:</h4>
+                            <ul class="list-group">
+                                {% for booking in group_info.bookings %}
+                                    <li class="list-group-item">{{ booking.timeslot.timeslot }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="mb-3">Total Price:</h4>
+                            <p class="font-weight-bold">${{ group_info.total_price }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'service/service_home.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Add Products</h2>
+                </div>
+                <div class="card-body">
+                        {% if success_message %}
+                            <div class="alert alert-success" role="alert">
+                                {{ success_message }}
+                            </div>
+                        {% endif %}
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="name">Product Name:</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="brand">Brand:</label>
+                            <input type="text" class="form-control" name="brand" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description:</label>
+                            <textarea class="form-control" name="description" rows="4" cols="50"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="price">Price:</label>
+                            <input type="number" class="form-control" name="price" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stock">Stock:</label>
+                            <input type="number" class="form-control" name="stock" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="available">Available:</label>
+                            <input type="checkbox" class="form-check-input" name="available" checked>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category:</label>
+                            <select class="form-control" name="category" required>
+                                {% for category in categories %}
+                                    <option value="{{ category.id }}">{{ category.category }}</option>
+                                {% endfor %}
+                            </select>
+                        </div><br>
+
+                        <div class="form-group">
+                            <label for="image">Image:</label>
+                            <input type="file" class="form-control-file" name="image" accept="image/*">
+                        </div><br>
+
+                        <div class="mb-3">
+                            <button type="submit" class="btn btn-primary">Add Products</button>
+                            <a href="javascript:history.go(-1);" class="btn btn-dark">Back</a>
+                         </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

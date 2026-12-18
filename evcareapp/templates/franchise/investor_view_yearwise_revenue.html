@@ -1,0 +1,89 @@
+{% extends 'franchise/investor_home.html' %}
+{% block content %}
+
+<div class="container">
+    <h1>{{ station.name }} Yearly Revenue and Costs</h1>
+
+    <!-- Display the total revenue for all years -->
+    <p>Total Revenue: ${{ total_revenue }}</p>
+
+    <!-- Add a canvas element to render the chart -->
+    <canvas id="yearlyChart" width="400" height="200"></canvas>
+
+    <h1>Yearly Data</h1>
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th>Year</th>
+                <th>Total Revenue</th>
+                <th>Total Cost</th>
+                <th>Profit(%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in yearly_revenue %}
+                <tr>
+                    <td>{{ entry.date__year }}</td>
+                    <td>${{ entry.total_revenue }}</td>
+                    {% for cost_entry in yearly_costs %}
+                        {% if cost_entry.year == entry.date__year %}
+                            <td>${{ cost_entry.total_cost }}</td>
+                        {% endif %}
+                    {% endfor %}
+                    {% for cost_entry in yearly_profit %}
+                        {% if cost_entry.year == entry.date__year %}
+                            <td>{{ cost_entry.profit_percentage }}%</td>
+                        {% endif %}
+                    {% endfor %}
+                    
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Include Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Extract data from the Django template context
+    var years = [{% for entry in yearly_revenue %}"{{ entry.date__year }}",{% endfor %}];
+    var totalRevenue = [{% for entry in yearly_revenue %}{{ entry.total_revenue }},{% endfor %}];
+    var totalCosts = [{% for entry in yearly_costs %}{{ entry.total_cost }},{% endfor %}];
+
+    // Get the canvas element
+    var ctx = document.getElementById('yearlyChart').getContext('2d');
+
+    // Define an array of colors for the bars
+    var barColors = ['rgba(255, 99, 132, 0.7)', 'rgba(54, 162, 235, 0.7)'];
+
+    // Create a bar chart with colorful bars for revenue and costs
+    var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: years,
+            datasets: [{
+                label: 'Total Revenue',
+                data: totalRevenue,
+                backgroundColor: barColors[0],
+                borderColor: barColors[0].replace('0.7', '1'),
+                borderWidth: 1
+            }, {
+                label: 'Total Cost',
+                data: totalCosts,
+                backgroundColor: barColors[1],
+                borderColor: barColors[1].replace('0.7', '1'),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+<!-- service_view_orders.html -->
+
+{% extends 'service/service_home.html' %}
+
+{% block content %}
+  <h1 class="mb-4">Service Orders</h1>
+
+  {% if service_orders %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="thead-dark">
+          <tr>
+            <th>Order ID</th>
+            <th>User Name</th>
+            <th>Product Name</th>
+            <th>Image</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Payment Status</th>
+            <th>Order Status</th>
+            <th></th>
+            <!-- Add more columns as needed -->
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in service_orders %}
+            <tr>
+              <td>{{ order.order_id }}</td>
+              <td>{{ order.user_id.name }}</td>
+              <td>{{ order.product_id.name }}</td>
+              <td><img src="{{ order.product_id.image.url }}" style="height: 100px; width: 100px;"></td>
+              <td>{{ order.cart_id.quantity }}</td>  <!-- Access quantity from tbl_cart -->
+              <td>${{ order.total }}</td>
+              <td>{{ order.date }}</td>
+              <td>{{ order.time }}</td>
+              <td>{{ order.payment_status }}</td>
+              <td>{{ order.order_status }}</td>
+              <td><a href="/delivery_status/{{order.order_id }}/">Update Status</a>
+              
+              <!-- Add more columns as needed -->
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No service orders available.</p>
+  {% endif %}
+{% endblock %}

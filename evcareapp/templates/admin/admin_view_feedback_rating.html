@@ -1,0 +1,42 @@
+{% extends 'admin/admin_home.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h2 class="mb-4"> Feedbacks & Ratings</h2>
+
+        {% if feedback_instances %}
+            {% for feedback_instance in feedback_instances %}
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ feedback_instance.user }} ({{ feedback_instance.utype }})</h5>
+                                <p class="card-text">{{ feedback_instance.feedback }}</p>
+                               
+                                
+                                <p class="card-text">
+                                    <strong>Ratings:</strong>
+                                    {% for star in "12345" %}
+                                        {% if star|add:0 <= feedback_instance.ratings %}
+                                            <span style="color: gold;">&#9733;</span>
+                                        {% else %}
+                                            <span style="color: grey;">&#9734;</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </p>
+                                
+                                <p class="card-text"><strong>Date:</strong> {{ feedback_instance.date }}</p>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info" role="alert">
+                No feedbacks available!!!!!!!!!.
+            </div>
+        {% endif %}
+    </div><br><br><br><br><br><br><br><br><br>
+{% endblock %}

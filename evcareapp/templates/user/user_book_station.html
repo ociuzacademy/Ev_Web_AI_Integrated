@@ -1,0 +1,168 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>View Timeslots {{ station.name }}</h2>
+
+    <form method="post" id="timeslot-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="date">Select Date:</label>
+            <input type="date" name="date" id="date" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="chargertype">Select Charger Type:</label>
+            <select name="chargertype" id="chargertype" class="form-control" required>
+                {% for chargertype in chargertypes %}
+                <option value="{{ chargertype.id }}">{{ chargertype.chargertype }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Add the input box for the model name -->
+        <div class="form-group">
+            <label for="vehicle_model">Enter Vehicle Model:</label>
+            <input type="text" name="vehicle_model" id="vehicle_model" class="form-control" required>
+        </div>
+        
+        <!-- Add hidden input for timeslot IDs -->
+        <input type="hidden" name="timeslot_ids" id="timeslot_ids">
+
+        <button type="submit" id="book-now-btn" class="btn btn-primary mt-3" style="display: none;">Book Now</button>
+    </form>
+
+    <div id="timeslot-list-container">
+        <h3 id="timeslot-heading">Available Timeslots</h3>
+        <ul id="timeslot-list" class="list-unstyled d-flex flex-wrap justify-content-start"></ul>
+        <p id="no-timeslots-message" style="display: none;">No available timeslots.</p>
+    </div>
+</div>
+
+<!-- Display total price -->
+{% if total_price %}
+<div class="container mt-3">
+    <h4>Total Price: ₹{{ total_price }}</h4>
+</div>
+{% endif %}
+
+<!-- Success alert message -->
+<div id="success-alert" class="alert alert-success alert-dismissible fade show" role="alert" style="display: none;">
+    Booking successful!
+    <button type="button" class="btn btn-success" onclick="hideSuccessAlert()">OK</button>
+</div>
+
+<style>
+    .timeslot-button {
+        margin-right: 10px;
+        margin-bottom: 10px;
+        width: 100px; /* Adjust the width as needed */
+        text-align: center;
+        border: 2px solid blue; /* Blue border for unselected state */
+        cursor: pointer;
+    }
+
+    .timeslot-button.active {
+        background-color: green; /* Color when selected */
+        border: 2px solid green; /* Green border for selected state */
+    }
+</style>
+
+<script>
+    function hideSuccessAlert() {
+        document.getElementById('success-alert').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Load timeslots when date or charger type changes
+        document.getElementById('chargertype').addEventListener('change', loadTimeslots);
+        document.getElementById('date').addEventListener('change', loadTimeslots);
+
+        function loadTimeslots() {
+            var chargerTypeId = document.getElementById('chargertype').value;
+            var date = document.getElementById('date').value;
+            var vehicleModel = document.getElementById('vehicle_model').value;
+
+            // Construct the URL
+            var url = `/get_available_timeslots?chargertype_id=${chargerTypeId}&date=${date}`;
+
+            // Make a Fetch request
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Update the timeslot list
+                    var timeslotListContainer = document.getElementById('timeslot-list-container');
+                    var timeslotList = document.getElementById('timeslot-list');
+                    var timeslotHeading = document.getElementById('timeslot-heading');
+                    var noTimeslotsMessage = document.getElementById('no-timeslots-message');
+                    var bookNowBtn = document.getElementById('book-now-btn');
+
+                    // Clear previous content
+                    timeslotList.innerHTML = '';
+
+                    if (data.length > 0) {
+                        // Add new timeslots as buttons
+                        data.forEach(timeslot => {
+                            var button = document.createElement('button');
+                            button.type = 'button';
+                            button.className = 'btn btn-secondary timeslot-button';
+                            button.value = timeslot.id;
+                            button.textContent = `${timeslot.timeslot__timeslot}`;
+
+                            button.addEventListener('click', function() {
+                                // Toggle the button's active state
+                                button.classList.toggle('active');
+
+                                // Update the hidden input with selected timeslots
+                                updateSelectedTimeslots();
+
+                                // Show the Book Now button if at least one timeslot is selected
+                                bookNowBtn.style.display = getSelectedTimeslotIds().length > 0 ? 'block' : 'none';
+                            });
+
+                            var listItem = document.createElement('li');
+                            listItem.appendChild(button);
+
+                            timeslotList.appendChild(listItem);
+                        });
+
+                        // Display the heading
+                        timeslotHeading.textContent = `Available Timeslots for ${date} - ${document.getElementById('chargertype').options[document.getElementById('chargertype').selectedIndex].text} (${vehicleModel})`;
+                        noTimeslotsMessage.style.display = 'none';
+                    } else {
+                        // Display a message if no timeslots are available
+                        timeslotHeading.textContent = 'Available Timeslots';
+                        noTimeslotsMessage.style.display = 'block';
+                        // Hide the Book Now button
+                        bookNowBtn.style.display = 'none'; // Hide the button when no timeslots are available
+                    }
+                })
+                .catch(error => console.error('Error fetching timeslots:', error));
+        }
+
+        // Function to update hidden input with selected timeslot IDs
+        function updateSelectedTimeslots() {
+            var selectedTimeslotIds = getSelectedTimeslotIds();
+            document.getElementById('timeslot_ids').value = selectedTimeslotIds.join(',');
+        }
+
+        // Function to get IDs of selected timeslots
+        function getSelectedTimeslotIds() {
+            var selectedIds = [];
+            var selectedButtons = document.querySelectorAll('.timeslot-button.active');
+            selectedButtons.forEach(function(button) {
+                selectedIds.push(button.value);
+            });
+            return selectedIds;
+        }
+
+        // Initial load on page load
+        loadTimeslots();
+    });
+</script>
+{% endblock %}

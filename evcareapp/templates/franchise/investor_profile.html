@@ -1,0 +1,108 @@
+{% extends 'franchise/investor_home.html' %}
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h1 class="mb-5">Investor Profile</h1>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6">
+                <div class="wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="d-flex justify-content-center">
+                        <img src='/static/img/pr.png' class="img-fluid rounded-circle mb-2" style="max-width: 100px; max-height: 150px; border-radius: 50%;">
+                    </div>
+                    <form action="" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            {% for i in data %}
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" value="{{i.name}}" readonly>
+                                    <label for="name">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" value="{{i.email}}" readonly>
+                                    <label for="email">Your Email</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" name="phn" placeholder="Your Contact Number" value="{{i.phn}}" readonly>
+                                    <label for="subject">Contact Number</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" name="adrs" placeholder="Your Address" value="{{i.adrs}}" readonly>
+                                    <label for="subject">Address</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" name="plc" placeholder="Your Place" value="{{i.plc}}" readonly>
+                                    <label for="subject">Place</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="password" class="form-control" id="subject" name="pswd" placeholder="Your Password" value="{{i.pswd}}" readonly>
+                                    <label for="subject">Password</label>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3 text-center">
+                                <a href="/investor_edit_profile/?id={{i.id}}" class="btn btn-sm btn-primary text-white">
+                                    Edit Profile
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    /* Additional styles for the profile page */
+    .container-xxl {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+    }
+
+    .text-center h1 {
+        color: #007bff;
+    }
+
+    .form-floating label {
+        color: #495057;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+    }
+
+    .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+
+    .img-fluid {
+        width: 100%;
+        height: auto;
+    }
+
+    .rounded-circle {
+        border-radius: 50%;
+    }
+</style>
+{% endblock %}

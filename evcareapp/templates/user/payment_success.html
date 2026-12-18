@@ -1,0 +1,33 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+<main style="background-color: #f9f9f9; min-height: 1000px;">
+    <!-- Hero Start -->
+    <div class="slider-area2" style="height: 300px;">
+        <div class="slider-height2 d-flex align-items-center">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="hero-cap hero-cap2 pt-70">
+                            <h2 style="font-size: 28px;"></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <h4 class="mb-4 text-success"><i class="fas fa-check-circle"></i> Payment Successful!</h4>
+                        <p class="mb-4">Thank you for your payment. Your order has been successfully processed.</p>
+                        <a href="{% url 'user_home' %}" class="btn btn-primary">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

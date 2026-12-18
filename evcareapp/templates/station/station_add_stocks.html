@@ -1,0 +1,168 @@
+{% extends 'station/station_home.html' %}
+{% block content %}
+    <div class="container mt-5">
+        <h1 class="mb-4">Station Stocks</h1>
+
+        <form method="post" action="{% url 'station_add_stocks' %}" class="needs-validation" novalidate>
+            {% csrf_token %}
+
+            <!-- Charging Stations -->
+            <!-- Row 1: Total Charging Stations and Fast Chargers -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="total_charging_stations" class="form-label">Total Charging Stations:</label>
+                        <input type="number" name="total_charging_stations" class="form-control" required value="{{ existing_data.total_charging_stations | default:'0' }}">
+                        <div class="invalid-feedback">Please enter the total number of charging stations.</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="fast_chargers" class="form-label">Fast Chargers:</label>
+                        <input type="number" name="fast_chargers" class="form-control" value="{{ existing_data.fast_chargers | default:'0' }}">
+                        <div class="invalid-feedback">Please enter the number of fast chargers.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Standard Chargers and Charging Cables Available -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="standard_chargers" class="form-label">Standard Chargers:</label>
+                        <input type="number" name="standard_chargers" class="form-control" required value="{{ existing_data.standard_chargers | default:'0' }}">
+                        <div class="invalid-feedback">Please enter the number of standard chargers.</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="charging_cables_available" class="form-label">Charging Cables Available:</label>
+                        <input type="number" name="charging_cables_available" class="form-control" required value="{{ existing_data.charging_cables_available | default:'0' }}">
+                        <div class="invalid-feedback">Please enter the number of charging cables available.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Type 1 Cables and Type 2 Cables in a row -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="type1_cables" class="form-label">Type 1 Cables:</label>
+                    <input type="number" name="type1_cables" class="form-control" required value="{{ existing_data.type1_cables | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of Type 1 cables.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="type2_cables" class="form-label">Type 2 Cables:</label>
+                    <input type="number" name="type2_cables" class="form-control" value="{{ existing_data.type2_cables | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of Type 2 cables.</div>
+                </div>
+            </div>
+
+            <!-- CCS Cables and CHAdeMO Cables in a row -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="ccs_cables" class="form-label">CCS Cables:</label>
+                    <input type="number" name="ccs_cables" class="form-control" required value="{{ existing_data.ccs_cables | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of CCS cables.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="chademo_cables" class="form-label">CHAdeMO Cables:</label>
+                    <input type="number" name="chademo_cables" class="form-control" required value="{{ existing_data.chademo_cables | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of CHAdeMO cables.</div>
+                </div>
+            </div>
+
+            <!-- Available Power Capacity and Total Parking Spaces in a row -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="available_power_capacity_kw" class="form-label">Available Power Capacity (kW):</label>
+                    <input type="number" name="available_power_capacity_kw" class="form-control" step="0.01" required value="{{ existing_data.available_power_capacity_kw| default:'0.00' }}">
+                    <div class="invalid-feedback">Please enter the available power capacity.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="total_parking_spaces" class="form-label">Total Parking Spaces:</label>
+                    <input type="number" name="total_parking_spaces" class="form-control" required value="{{ existing_data.total_parking_spaces | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the total parking spaces.</div>
+                </div>
+            </div>
+
+            <!-- Charging Spaces and Fully Charged Batteries Available in a row -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="charging_spaces" class="form-label">Charging Spaces:</label>
+                    <input type="number" name="charging_spaces" class="form-control" required value="{{ existing_data.charging_spaces| default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of charging spaces.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="fully_charged_batteries_available" class="form-label">Fully Charged Batteries Available:</label>
+                    <input type="number" name="fully_charged_batteries_available" class="form-control" value="{{ existing_data.fully_charged_batteries_available | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of fully charged batteries available.</div>
+                </div>
+            </div>
+
+            <!-- EV-related Accessories (Adapters, RFID Cards, Mobile Apps) in a row -->
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="adapters_available" class="form-label">Adapters Available:</label>
+                    <input type="number" name="adapters_available" class="form-control" required value="{{ existing_data.adapters_available | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of adapters available.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="rfid_cards_available" class="form-label">RFID Cards Available:</label>
+                    <input type="number" name="rfid_cards_available" class="form-control" required value="{{ existing_data.rfid_cards_available | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of RFID cards available.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="mobile_apps_available" class="form-label">Mobile Apps Available:</label>
+                    <input type="number" name="mobile_apps_available" class="form-control" required value="{{ existing_data.mobile_apps_available | default:'0' }}">
+                    <div class="invalid-feedback">Please enter the number of mobile apps available.</div>
+                </div>
+            </div>
+
+            <!-- Amenities and Services (Checkboxes) -->
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="convenience_store_available" name="convenience_store_available" {% if existing_data and existing_data.convenience_store_available %}checked{% endif %}>
+                <label class="form-check-label" for="convenience_store_available">Convenience Store Available</label>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="restrooms_available" name="restrooms_available" {% if existing_data and existing_data.restrooms_available %}checked{% endif %}>
+                <label class="form-check-label" for="restrooms_available">Restrooms Available</label>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="wifi_available" name="wifi_available" {% if existing_data and existing_data.wifi_available %}checked{% endif %}>
+                <label class="form-check-label" for="wifi_available">Wi-Fi Available</label>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="maintenance_services_available" name="maintenance_services_available" {% if existing_data and existing_data.maintenance_services_available %}checked{% endif %}>
+                <label class="form-check-label" for="maintenance_services_available">Maintenance Services Available</label>
+            </div>
+
+            <!-- Maintenance Supplies (Checkbox) -->
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="basic_tools_available" name="basic_tools_available" {% if existing_data and existing_data.basic_tools_available %}checked{% endif %}>
+                <label class="form-check-label" for="basic_tools_available">Basic Tools Available</label>
+            </div>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary">Save Stocks</button>
+        </form>
+    </div>
+
+    <style>
+        {% comment %} /* Custom styles */ {% endcomment %}
+        {% comment %} .container {
+            max-width: 600px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        } {% endcomment %}
+
+        /* Additional styling as needed */
+    </style>
+
+{% endblock %}

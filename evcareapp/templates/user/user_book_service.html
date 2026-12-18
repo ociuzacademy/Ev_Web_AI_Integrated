@@ -1,0 +1,136 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+
+<style>
+    /* Add your custom styles here */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 20px auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        color: #3498db;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+        text-align: center;
+    }
+
+    form {
+        max-width: 400px;
+        margin: 20px auto;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    select,
+    input[type="text"],
+    input[type="date"],
+    input[type="time"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    input[type="submit"] {
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        background-color: #3498db;
+        width: 100%;
+        font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #2980b9;
+    }
+
+    .back-button {
+        display: inline-block;
+        margin-top: 10px;
+        text-decoration: none;
+        padding: 10px;
+        background-color: #555;
+        color: white;
+        border-radius: 4px;
+        text-align: center;
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .success-message {
+        display: none;
+        padding: 15px;
+        margin-top: 20px;
+        border: 1px solid #2ecc71;
+        border-radius: 4px;
+        background-color: #2ecc71;
+        color: white;
+        text-align: center;
+    }
+</style>
+
+
+
+<div class="container">
+    {% comment %} <h2>{{ service.name }} - Book Service</h2> {% endcomment %}
+    {% if alert_message %}
+        <script>
+            var userConfirmed = confirm("{{ alert_message }}");
+            if (userConfirmed) {
+                // Redirect to another page or perform other actions
+                window.location.href = '/user_view_service_bookings/';
+            } else {
+                // Handle the case when the user clicks "Cancel"
+            }
+        </script>
+    {% endif %}
+
+    <form method="post" action="/user_book_service/{{service_id}}/" id='myForm1'>
+        {% csrf_token %}
+
+        <label for="servicetype_id">Service Type:</label>
+        <select id="servicetype_id" class="form-control" name="servicetype_id" style="border: 1px solid black;"  required>
+            {% for servicetype in servicetypes %}
+                <option value="{{ servicetype.id }}">{{ servicetype.servicetype }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="vehicle_type">Vehicle Type:</label>
+        <input type="text" id="vehicle_type" name="vehicle_type" class="form-control" style="border: 1px solid black;" required>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" style="border: 1px solid black;"  required>
+
+        <label for="time">Time:</label>
+        <input type="time" id="time" name="time" style="border: 1px solid black;"  required>
+
+        <input type="submit" class="btn btn-primary" value="Book Service">
+        <a href="{% url 'user_view_services' %}" class="back-button">Back to Service View</a>
+    </form>
+
+    
+</div>
+
+<br><br><br>
+{% endblock %}

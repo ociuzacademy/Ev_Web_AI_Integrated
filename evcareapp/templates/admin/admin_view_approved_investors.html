@@ -1,0 +1,84 @@
+<!-- admin_view_pending_investors.html -->
+
+{% extends 'admin/admin_home.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">View Approved Franchise</h2>
+
+    {% if data %}
+        <table class="table table-bordered mt-3">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Investor ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Place</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for investor in data %}
+                    <tr>
+                        <td>{{ investor.id }}</td>
+                        <td>{{ investor.name }}</td>
+                        <td>{{ investor.email }}</td>
+                        <td>{{ investor.plc }}</td>
+                        <td>{{ investor.adrs}}</td>
+                        <td>
+                            <form method="post" action="{% url 'admin_reject_investors' investor.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="mt-4">No approved investors.</p>
+    {% endif %}
+</div><br><br><br><br><br><br><br><br><br><br><br><br>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .container {
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    h2 {
+        color: #007bff;
+    }
+
+    .table {
+        background-color: #fff;
+    }
+
+    .thead-dark th {
+        background-color: #343a40;
+        color: #ffffff;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: #fff;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    p {
+        color: #6c757d;
+    }
+</style>
+
+{% endblock %}

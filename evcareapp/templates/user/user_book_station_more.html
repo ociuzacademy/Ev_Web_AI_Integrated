@@ -1,0 +1,25 @@
+{% extends 'user/user_home.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Booking Summary</h2>
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">Station: {{ station_name }}</h3>
+                <h4 class="card-subtitle mb-2 text-muted">Booking Date: {{ booking_date }}</h4>
+            </div>
+            <div class="card-body">
+                <h4 class="mb-3">Selected Time Slots:</h4>
+                <ul class="list-group">
+                    {% for timeslot in selected_timeslots %}
+                        <li class="list-group-item">{{ timeslot.timeslot }}</li>
+                    {% endfor %}
+                </ul>
+                <h4 class="mt-4">Total Price:</h4>
+                <p class="font-weight-bold">₹{{ total_price }}</p>
+                <a href="{% url 'user_station_payment' booking_id=booking_id %}" class="btn btn-primary">Proceed to Payment</a>
+               
+            </div>
+        </div>
+    </div>
+{% endblock %}

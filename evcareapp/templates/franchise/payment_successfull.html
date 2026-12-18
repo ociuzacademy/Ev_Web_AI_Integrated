@@ -1,0 +1,43 @@
+
+
+{% block content %}
+  <style>
+    /* Inline styles for simplicity. You may consider using an external stylesheet. */
+    .payment-success-container {
+        background-color: #e6f7e0;  /* Light green background color */
+        padding: 20px;  /* Adjust padding for more area */
+        border-radius: 8px;  /* Add rounded corners */
+    }
+
+    .success-message {
+        color: #28a745;  /* Green text color */
+        font-size: 18px;  /* Adjust font size as needed */
+        font-weight: bold;  /* Make the text bold */
+    }
+
+    .back-button {
+        background-color: #007bff;  /* Blue button color */
+        color: #fff;  /* White text color */
+        padding: 10px 15px;  /* Adjust padding for the button */
+        border: none;  /* Remove border */
+        border-radius: 5px;  /* Add rounded corners */
+        cursor: pointer;  /* Change cursor on hover */
+    }
+  </style>
+
+  <div class="payment-success-container">
+    <h1>Payment Successful</h1>
+    <p class="success-message">Your payment has been processed successfully. Thank you for your investment!</p>
+    
+    <!-- Styled button with the back-button class -->
+    <button class="back-button" onclick="goBack()">Go Back to Home</button>
+
+    <!-- You can add more content or styling to this div as needed -->
+  </div>
+
+  <script>
+    function goBack() {
+        window.location.href = "{% url 'investor_home' %}";  // Replace 'user_home' with the actual URL or view name for your home page
+    }
+  </script>
+{% endblock %}

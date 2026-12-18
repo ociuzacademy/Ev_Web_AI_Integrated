@@ -1,0 +1,121 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+       
+            <h1 class="mb-5"> Edit Profile</h1>
+        </div><br><br><br>
+        <div class="row g-4">
+            <div class="col-md-6 mx-auto"> <!-- Center the column -->
+                <div class="wow fadeInUp" data-wow-delay="0.2s">
+                    <form action="/user_edit_profile/" method="post">
+                        {% csrf_token %}
+                        <div class="row g-3">
+
+                            {% for i in data %}
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" value="{{ i.name }}" >
+                                    <label for="name">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" value="{{i.email}}">
+                                    <label for="email">Your Email</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" name="phn" placeholder=" Your Contact Number" value="{{i.phn}}">
+                                    <label for="subject">Contact Number</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject"  name="adrs" placeholder="Your Address" value="{{i.adrs}}">
+                                    <label for="subject">Address</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" name="plc" placeholder="Your Place" value="{{i.plc}}">
+                                    <label for="subject">Place</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" name="model" placeholder="Your Vehicle model" value="{{i.v_model}}">
+                                    <label for="subject">Vehicle Model</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <select class="form-select" id="gender" name="gender" aria-label="Your Gender">
+                                        <option value="" disabled selected></option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <label for="gender">Gender</label>
+                                </div>
+                            </div>
+                        
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="date" class="form-control" id="subject"  name="dob" placeholder="Your Date Of Birth" value="{{i.dob}}">
+                                    <label for="subject">Date Of Birth</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject"  name="pswd" placeholder="Your Password" value="{{i.pswd}}">
+                                    <label for="subject">Password</label>
+                                </div>
+                            </div><br>
+                            <div class="col-6">
+                                <button class="btn btn-primary w-30 py-3" id="locButton" type="submit">Get Location</button>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="location"  name="location" placeholder="Your location" required>
+                                    <label for="subject">location</label>
+                                </div>
+                            </div>
+                            <br>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">Submit</button>
+                            </div>
+                         {% endfor %}
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const locButton = document.getElementById("locButton");
+    const locInput = document.getElementById("location");
+
+    locButton.addEventListener("click", function(event) {
+        event.preventDefault();
+        getLocation();
+    });
+
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(addInput);
+        } else {
+            locInput.value = "Geolocation is not supported by this browser.";
+        }
+    }
+
+    function addInput(position) {
+        locInput.value = position.coords.latitude + ", " + position.coords.longitude;
+    }
+</script>
+{% endblock %}

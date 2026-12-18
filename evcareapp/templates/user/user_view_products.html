@@ -1,0 +1,134 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+
+<h2 class="category-header">Category: "{{ category.category }}"</h2>
+
+<!-- Search Bar -->
+<div class="search-bar">
+    <input type="text" id="product-search" placeholder="Search...">
+    <button onclick="searchProducts()">Search</button>
+</div>
+
+{% if products %}
+    <div class="card-container">
+        {% for product in products %}
+            <div class="product-card">
+                <img src="{% if product.image %}{{ product.image.url }}{% else %}/static/img/no_image.png{% endif %}" alt="{{ product.name }}" class="product-thumbnail">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">Brand: {{ product.brand }}</p>
+                    <p class="card-text">Seller: {{ product.service.name }}</p>
+                    <p class="card-text">Price: ₹{{ product.price }}</p>
+                    <p class="card-text">Stock: {{ product.stock }}</p>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'user_view_products_more' product.id %}">View More</a>
+                    {% if product.stock <= 0 %}
+                        <p class="text-justify my_prod_text"><b>Out of Stock</b></p>
+                    {% else %}
+                    <a class="btn btn-secondary" href="{%  url 'user_view_product_details' product.id %}">Buy</a>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="no-products">
+        <h3>No products found.</h3>
+    </div>
+{% endif %}
+
+
+
+<style>
+    /* Your existing styles */
+
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f8f9fa;
+        color: #495057;
+    }
+
+    .category-header {
+        text-align: center;
+        margin-top: 20px;
+        color: #007bff;
+    }
+
+    .search-bar {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .search-bar input {
+        padding: 8px;
+        margin-right: 5px;
+    }
+
+    .search-bar button {
+        padding: 8px 15px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+    }
+
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        margin: 0 auto;
+        max-width: 1200px;
+    }
+
+    .product-card {
+        width: calc(25% - 20px); /* Adjust the width and margin for 4 cards in a row */
+        margin: 10px;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        background-color: #fff;
+    }
+
+    .product-card:hover {
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        transform: translateY(-5px);
+    }
+
+    .product-thumbnail {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+
+    .card-body {
+        padding: 10px; /* Adjust the padding for decreased height */
+        flex-grow: 1;
+    }
+
+    .card-footer {
+        padding: 10px; /* Adjust the padding for decreased height */
+        text-align: center;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .no-products {
+        text-align: center;
+        padding: 20px;
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+</style>
+
+{% endblock %}

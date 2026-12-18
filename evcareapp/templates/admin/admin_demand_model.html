@@ -1,0 +1,64 @@
+{% extends 'admin/admin_home.html' %}
+{% block content %}
+<style>
+    .ai-wrap { max-width: 1000px; margin: 30px auto 60px; padding: 0 15px; }
+    .ai-badge { display:inline-block; background:#0B2154; color:#fff; font-size:12px; padding:3px 10px; border-radius:20px; letter-spacing:.5px; }
+    .ai-card { background:#fff; border:1px solid #e6e6e6; border-radius:8px; padding:18px; height:100%; }
+    .ai-stat { font-size:28px; font-weight:700; color:#0B2154; line-height:1.1; }
+    .ai-stat small { font-size:13px; font-weight:400; color:#666; display:block; margin-top:4px; }
+    .ai-bar { height:12px; background:#eee; border-radius:6px; overflow:hidden; }
+    .ai-bar span { display:block; height:100%; background:#08a12f; }
+    .ai-table { width:100%; font-size:14px; }
+    .ai-table td { padding:7px 8px; border-top:1px solid #eee; }
+</style>
+
+<div class="ai-wrap">
+    <span class="ai-badge">AI MODEL</span>
+    <h2 class="mt-2">Charging Demand Prediction Model</h2>
+    <p class="text-muted">Predicts the chance that each charging time slot will be booked, using time of day, weekday, season, holidays, charger type, price and each station's booking history. Model: gradient-boosted decision trees (scikit-learn).</p>
+
+    {% if messages %}
+        {% for m in messages %}
+        <div class="alert {% if m.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}">{{ m }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="ai-card"><div class="ai-stat">{{ past_slots_fmt }}<small>past time slots in the database</small></div></div></div>
+        <div class="col-md-4"><div class="ai-card"><div class="ai-stat">{{ past_booked_fmt }}<small>of them were booked</small></div></div></div>
+        <div class="col-md-4"><div class="ai-card"><div class="ai-stat">{{ stations }}<small>approved stations</small></div></div></div>
+    </div>
+
+    {% if info %}
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="ai-card"><div class="ai-stat">{{ accuracy_pct|default:"-" }}%<small>accuracy on the latest 4 weeks (unseen)</small></div></div></div>
+        <div class="col-md-4"><div class="ai-card"><div class="ai-stat">{{ auc|default:"-" }}<small>AUC (1.0 = perfect, 0.5 = guessing); history-only baseline: {{ baseline_auc|default:"-" }}</small></div></div></div>
+        <div class="col-md-4"><div class="ai-card"><div class="ai-stat">&plusmn;{{ info.metrics.daily_bookings_mae|floatformat:1 }}<small>bookings per station per day (average error; typical day has {{ info.metrics.avg_daily_bookings|floatformat:0 }})</small></div></div></div>
+    </div>
+
+    <div class="ai-card mb-4">
+        <h5>What the model relies on most</h5>
+        <table class="ai-table">
+            {% for f in importance %}
+            <tr><td style="width:260px">{{ f.label }}</td>
+                <td><div class="ai-bar"><span style="width:{{ f.percent }}%"></span></div></td>
+                <td style="width:60px" class="text-end">{{ f.percent }}%</td></tr>
+            {% empty %}
+            <tr><td class="text-muted">Not enough recent data to measure.</td></tr>
+            {% endfor %}
+        </table>
+        <p class="text-muted small mb-0 mt-2">Signals that add less than 1% are hidden. Share of accuracy lost when each signal is scrambled (permutation importance).</p>
+    </div>
+
+    <p class="text-muted small">Trained {{ trained_at }} on {{ info.rows }} slots from {{ info.stations }} station(s), {{ info.date_from }} to {{ info.date_to }}.</p>
+    {% else %}
+    <div class="alert alert-warning">No model has been trained yet. At least {{ min_rows }} past time slots are needed. For a demo, run <code>python manage.py generate_demand_history</code> first.</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="retrain">
+        <button class="btn btn-primary px-4">{% if info %}Retrain model with latest bookings{% else %}Train model{% endif %}</button>
+    </form>
+</div>
+{% endblock %}

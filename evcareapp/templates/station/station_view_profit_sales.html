@@ -1,0 +1,188 @@
+{% extends 'station/station_home.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Station Details - {{ station.name }}</h2>
+
+    <!-- Monthly Bookings -->
+    <h3 class="mb-3">Monthly Bookings</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Total Bookings</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in monthly_bookings %}
+            <tr>
+                <td>{{ entry.month }}</td>
+                <td>{{ entry.year }}</td>
+                <td>{{ entry.total_bookings }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <table>
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Total Bookings</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for year, total_bookings in yearly_totals.items %}
+                <tr>
+                    <td>{{ year }}</td>
+                    <td>{{ total_bookings }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Yearly Revenue -->
+    <h3 class="mb-3">Yearly Revenue</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Total Revenue</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in yearly_revenue %}
+            <tr>
+                <td>{{ entry.date__year }}</td>
+                <td>{{ entry.total_revenue }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Yearly Costs -->
+    <h3 class="mb-3">Yearly Costs</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Electricity Cost</th>
+                <th>Maintenance Cost</th>
+                <th>Operational Cost</th>
+                <th>Other Expenses</th>
+                <th>Total Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in yearly_costs %}
+            <tr>
+                <td>{{ entry.year }}</td>
+                <td>{{ entry.electricity_cost }}</td>
+                <td>{{ entry.maintenance_cost }}</td>
+                <td>{{ entry.operational_cost }}</td>
+                <td>{{ entry.other_expenses }}</td>
+                <td>{{ entry.total_cost }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Monthly Costs -->
+    <h3 class="mb-3">Monthly Costs</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Month</th>
+                <th>Electricity Cost</th>
+                <th>Maintenance Cost</th>
+                <th>Operational Cost</th>
+                <th>Other Expenses</th>
+                <th>Total Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in monthly_costs %}
+            <tr>
+                <td>{{ entry.year }}</td>
+                <td>{{ entry.month }}</td>
+                <td>{{ entry.electricity_cost }}</td>
+                <td>{{ entry.maintenance_cost }}</td>
+                <td>{{ entry.operational_cost }}</td>
+                <td>{{ entry.other_expenses }}</td>
+                <td>{{ entry.total_cost }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Monthly Revenue -->
+    <h3 class="mb-3">Monthly Revenue</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Month</th>
+                <th>Total Revenue</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in monthly_revenue %}
+            <tr>
+                <td>{{ entry.date__year }}</td>
+                <td>{{ entry.date__month }}</td>
+                <td>{{ entry.total_revenue }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Total Revenue -->
+    <h3 class="mb-3">Total Revenue</h3>
+    <p>{{ total_revenue }}</p>
+
+    <!-- Yearly Profit -->
+    <h3 class="mb-3">Yearly Profit</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Profit</th>
+                <th>Profit Percentage</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in yearly_profit %}
+            <tr>
+                <td>{{ entry.year }}</td>
+                <td>{{ entry.profit }}</td>
+                <td>{{ entry.profit_percentage }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Monthly Profit -->
+    <h3 class="mb-3">Monthly Profit</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Month</th>
+                <th>Profit</th>
+                <th>Profit Percentage</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in monthly_profit %}
+            <tr>
+                <td>{{ entry.year }}</td>
+                <td>{{ entry.month }}</td>
+                <td>{{ entry.profit }}</td>
+                <td>{{ entry.profit_percentage }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

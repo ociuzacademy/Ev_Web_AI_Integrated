@@ -1,0 +1,37 @@
+{% extends 'service/service_home.html' %}
+
+{% block content %}
+  <div class="container mt-5">
+    <h2 class="mb-4">Edit Service Type</h2>
+
+    {% if messages %}
+      <div class="alert alert-dismissible {% for message in messages %}alert-{{ message.tags }}{% endfor %}">
+        {% comment %} <button type="button" class="close" data-dismiss="alert">&times;</button> {% endcomment %}
+        {% for message in messages %}
+          {{ message|safe }}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" action="#" class="mb-3">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="new_servicetype">New Service Type:</label>
+        <input type="text" name="new_servicetype" value="{{ service.servicetype }}" class="form-control" required>
+      </div>
+      <br>
+      <!-- Use the Bootstrap grid system to create two columns -->
+      <div class="d-flex">
+        <div class="mr-2">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+        <div>
+          <a href="javascript:history.go(-1);" class="btn btn-dark">Back</a>
+        </div>
+    </div>
+      
+    </form>
+  </div>
+
+ 
+{% endblock %}

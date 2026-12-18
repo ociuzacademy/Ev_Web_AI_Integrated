@@ -1,0 +1,164 @@
+{% extends 'service/service_home.html' %}
+{% block content %}
+
+<h2 class="category-header">Category: "{{ category.category }}"</h2>
+
+<!-- Search Bar -->
+<!-- Search Bar -->
+<div class="search-bar">
+    <input type="text" id="product-search" class="search-input" placeholder="Search...">
+    <button class="search-button" onclick="searchProducts()">Search</button>
+</div>
+
+
+{% if products %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Brand</th>
+                <th> </th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Available</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- ... (previous code) ... -->
+<tbody>
+    {% for product in products %}
+        <tr class="product-row"> <!-- Add this class to the table row -->
+            <td><img src="{% if product.image %}{{ product.image.url }}{% else %}/static/img/no_image.png{% endif %}" alt="{{ product.name }}" class="product-thumbnail"></td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.brand }}</td>
+            <td>{{ product.seller.name }}</td>
+            <td>
+                <div class="product-description">
+                    <p class="truncate-text" data-max-height="100">{{ product.description }}</p>
+                    <a href="#" class="toggle-text" onclick="toggleDescription(this)">View more</a>
+                </div>
+            </td>
+            <td>₹{{ product.price }}</td>
+            <td>{{ product.stock }}</td>
+            <td><input type="checkbox" {% if product.available %}checked{% endif %} disabled></td>
+            <td>
+                <a href="{% url 'service_edit_product' product.id %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'service_delete_product' product.id %}" class="btn btn-dark">Delete</a>
+            </td>
+        </tr>
+    {% endfor %}
+</tbody>
+<!-- ... (remaining code) ... -->
+
+        </tbody>
+    </table>
+{% else %}
+    <div class="no-products">
+        <h3>No products found.</h3>
+    </div>
+{% endif %}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const truncateTexts = document.querySelectorAll(".truncate-text");
+
+        truncateTexts.forEach(function(truncateText) {
+            const maxHeight = truncateText.getAttribute("data-max-height");
+            truncateText.style.maxHeight = maxHeight + "px";
+        });
+    });
+
+    function toggleDescription(link) {
+        const description = link.parentNode.querySelector(".truncate-text");
+        const maxHeight = description.getAttribute("data-max-height");
+
+        if (description.style.maxHeight) {
+            description.style.maxHeight = null;
+            link.innerText = "View less";
+        } else {
+            description.style.maxHeight = maxHeight + "px";
+            link.innerText = "View more";
+        }
+    }
+
+    function searchProducts() {
+        const input = document.getElementById("product-search").value.toLowerCase();
+        const rows = document.querySelectorAll(".product-row");
+    
+        rows.forEach(function(row) {
+            const productName = row.querySelector("td:nth-child(2)").innerText.toLowerCase();
+            row.style.display = productName.includes(input) ? "table-row" : "none";
+        });
+    }
+    
+</script>
+
+<style>
+    /* Your existing styles */
+
+    .search-bar {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .search-input {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-right: 5px;
+    }
+
+    .search-button {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        margin-left: 10px; /* Adjust as needed */
+    }
+
+    .table th,
+    .table td {
+        padding: 10px;
+        text-align: left;
+        border: 1px solid #ddd;
+    }
+
+    .product-thumbnail {
+        width: 100px; /* Set your desired width */
+        height: 100px; /* Set your desired height */
+        object-fit: cover;
+    }
+
+    .product-description {
+        position: relative;
+    }
+
+    .truncate-text {
+        margin-bottom: 5px;
+        overflow: hidden;
+        transition: max-height 0.3s;
+    }
+
+    .toggle-text {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background-color: #fff;
+        padding: 5px;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+</style>
+
+{% endblock %}

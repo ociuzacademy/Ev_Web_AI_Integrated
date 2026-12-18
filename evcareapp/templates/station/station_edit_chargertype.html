@@ -1,0 +1,62 @@
+{% extends 'station/station_home.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Edit Charger Type</h2>
+
+    {% if alert_message %}
+        <div class="alert alert-warning" role="alert">
+            {{ alert_message }}
+        </div>
+    {% endif %}
+
+    {% if success_message %}
+        <div class="alert alert-success" role="alert" style="background-color: #28a745;color:green;">
+            {{ success_message }}
+        </div>
+    {% endif %}
+
+    <form method="post" class="my-4">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="chargertype" class="form-label">Edit charger type:</label>
+            <input type="text" name="chargertype" id="chargertype" class="form-control" value="{{ chargertype.chargertype }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label">Edit price/session.:</label>
+            <input type="text" name="price" pattern="[0-9]+" title="Please enter digits only" id="price" class="form-control" value="{{ chargertype.price }}">
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Update Charger Type</button>
+            <a href="javascript:history.go(-2);" class="btn btn-dark">Back</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa; /* Set a light background color */
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        padding: 20px;
+        background-color: #ffffff; /* White background for the form container */
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        color: #007bff; /* Blue heading color */
+    }
+
+    .alert {
+        margin-top: 20px;
+    }
+</style>
+
+{% endblock %}

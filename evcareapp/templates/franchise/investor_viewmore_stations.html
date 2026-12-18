@@ -1,0 +1,76 @@
+{% extends 'franchise/investor_home.html' %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% block content %}
+
+<div class="container">
+    <h1>{{ station.name }} Monthly Bookings</h1>
+
+    <!-- Display the total bookings this year -->
+    <h3>Total Bookings This Year: {{ total_bookings_this_year }}</h3>
+    <h3>Total Revenue This Year:Rs: {{total_revenue_this_year}} /-</h3>
+
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Total Bookings</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in monthly_bookings %}
+                <tr>
+                    <td>{{ entry.month }}</td>
+                    <td>{{ entry.year }}</td>
+                    <td>{{ entry.total_bookings }}</td>
+                 <!-- Display total revenue -->
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Add a canvas element to render the chart -->
+    <canvas id="monthlyBookingsChart" width="400" height="200"></canvas>
+</div>
+
+<!-- Include Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Extract data from the Django template context
+    var months = [{% for entry in monthly_bookings %}"{{ entry.month }}",{% endfor %}];
+    var totalBookings = [{% for entry in monthly_bookings %}{{ entry.total_bookings }},{% endfor %}];
+
+    // Get the canvas element
+    var ctx = document.getElementById('monthlyBookingsChart').getContext('2d');
+
+    // Define an array of colors for the bars
+    var barColors = ['rgba(255, 99, 132, 0.7)', 'rgba(54, 162, 235, 0.7)', 'rgba(255, 206, 86, 0.7)',
+                     'rgba(75, 192, 192, 0.7)', 'rgba(153, 102, 255, 0.7)', 'rgba(255, 159, 64, 0.7)'];
+
+    // Create a bar chart with colorful bars
+    var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Total Bookings',
+                data: totalBookings,
+                backgroundColor: barColors,
+                borderColor: barColors.map(color => color.replace('0.7', '1')), // Make borders more opaque
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

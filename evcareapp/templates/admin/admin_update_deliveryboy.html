@@ -1,0 +1,88 @@
+{% extends 'admin/admin_home.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Update Delivery Boy</h2>
+
+        <form action="{% url 'admin_update_deliveryboy' delivery_boy.id %}" 
+              method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Current Image -->
+            <div class="mb-3 text-center">
+                <label class="form-label">Current Image</label><br>
+                <img src="{{ delivery_boy.image.url }}" width="120" height="120" class="rounded-circle mb-2">
+            </div>
+
+            <!-- Upload New Image -->
+            <div class="mb-3">
+                <label class="form-label">Change Image (optional)</label>
+                <input type="file" name="image" class="form-control">
+            </div>
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" name="name" value="{{ delivery_boy.name }}" 
+                       class="form-control" required>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" value="{{ delivery_boy.email }}" 
+                       class="form-control" required>
+            </div>
+
+            <!-- Area -->
+            <div class="mb-3">
+                <label class="form-label">Geographical Area</label>
+                <input type="text" name="geographical_area" 
+                       value="{{ delivery_boy.geographical_area }}" 
+                       class="form-control" required>
+            </div>
+
+            <!-- License -->
+            <div class="mb-3">
+                <label class="form-label">License Number</label>
+                <input type="text" name="licence_number" 
+                       value="{{ delivery_boy.licence_number }}" 
+                       class="form-control" required>
+            </div>
+
+            <!-- Expiry Date -->
+            <div class="mb-3">
+                <label class="form-label">Expiry Date</label>
+                <input type="date" name="expiry_date" 
+                       value="{{ delivery_boy.expiry_date|date:'Y-m-d' }}" 
+                       class="form-control" required>
+            </div>
+
+            <!-- Insurance -->
+            <div class="mb-3">
+                <label class="form-label">Insurance Info</label>
+                <input type="text" name="insurance_info" 
+                       value="{{ delivery_boy.insurance_info }}" 
+                       class="form-control" required>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label class="form-label">New Password (optional)</label>
+                <input type="password" name="password" class="form-control" value="{{ delivery_boy.password }}">
+                <!-- <small class="text-muted">Leave blank to keep old password</small> -->
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4">
+                    Update
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+<!-- approved_service_bookings.html -->
+
+{% extends 'service/service_home.html' %}
+
+{% block content %}
+  <div class="container mt-5">
+    <h1 class="mb-4">Approved Service Bookings</h1>
+
+    {% if approved_bookings %}
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User Name</th>
+            <th>Service Name</th>
+            <th>Service Type</th>
+            <th>Vehicle Type</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Service Status</th>
+            <th></th>
+            <!-- Add more columns based on your tbl_service_booking model fields -->
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in approved_bookings %}
+            <tr>
+              <td>{{ booking.id }}</td>
+              <td>{{ booking.user.name }}</td>
+              <td>{{ booking.service.name }}</td>
+              <td>{{ booking.servicetype.servicetype }}</td>
+              <td>{{ booking.vehicle_type }}</td>
+              <td>{{ booking.date }}</td>
+              <td>{{ booking.time }}</td>
+              <td>{{ booking.service_status }}</td>
+              <td><a href="/service_completed/{{ booking.id }}/" class="btn btn-success">Completed</a></td>
+              <!-- Add more columns based on your tbl_service_booking model fields -->
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No approved service bookings.</p>
+    {% endif %}
+  </div>
+{% endblock %}

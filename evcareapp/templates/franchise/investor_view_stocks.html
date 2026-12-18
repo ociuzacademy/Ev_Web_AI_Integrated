@@ -1,0 +1,80 @@
+{% extends 'franchise/investor_home.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Station Resources</h1>
+
+    <form method="post" action="{% url 'station_add_stocks' %}" class="needs-validation" novalidate>
+        {% csrf_token %}
+
+        <!-- Station Name (Display only, not editable) -->
+        <div class="mb-3">
+            <label for="station_name" class="form-label">Station Name:</label>
+            <p class="form-control-plaintext">{{ existing_data.station.name }}</p>
+        </div>
+
+        <!-- Chargertypes (Display only, not editable) -->
+        <div class="mb-3">
+            <label for="chargertypes" class="form-label">Chargertypes:</label>
+            <p class="form-control-plaintext">{{ existing_data.chargertypes }}</p>
+        </div>
+
+        <!-- Total Parking Spaces -->
+        <div class="mb-3">
+            <label for="total_parking_spaces" class="form-label">Total Parking Spaces:</label>
+            <input type="number" class="form-control" id="total_parking_spaces" name="total_parking_spaces" value="{{ existing_data.total_parking_spaces | default:'0' }}" required>
+        </div>
+
+        <!-- Charging Spaces -->
+        <div class="mb-3">
+            <label for="charging_spaces" class="form-label">Charging Spaces:</label>
+            <input type="number" class="form-control" id="charging_spaces" name="charging_spaces" value="{{ existing_data.charging_spaces | default:'0' }}" required>
+        </div>
+
+        <!-- Wi-Fi Availability Checkbox -->
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="wifi_available" name="wifi_available" {% if existing_data and existing_data.wifi_available %}checked{% endif %}>
+            <label class="form-check-label" for="wifi_available">Wi-Fi Available</label>
+        </div>
+
+        <!-- Restrooms Availability Checkbox -->
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="restrooms_available" name="restrooms_available" {% if existing_data and existing_data.restrooms_available %}checked{% endif %}>
+            <label class="form-check-label" for="restrooms_available">Restrooms Available</label>
+        </div>
+
+        <!-- Profit Percentage -->
+        <div class="mb-3">
+            <label for="profit_percentage" class="form-label">Profit Percentage:</label>
+            <input type="number" step="0.01" class="form-control" id="profit_percentage" name="profit_percentage" value="{{ existing_data.profit_percentage | default:'0.0' }}" required>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div>
+
+<style>
+    /* Custom styles */
+    .container {
+        max-width: 600px;
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Style for the page title */
+    h1 {
+        color: #007bff; /* Bootstrap primary color */
+    }
+
+    /* Style for the submit button */
+    .btn-primary {
+        background-color: #28a745; /* Bootstrap success color */
+        border-color: #28a745;
+    }
+
+    /* Add more styles as needed */
+</style>
+{% endblock %}

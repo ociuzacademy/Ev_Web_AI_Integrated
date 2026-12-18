@@ -1,0 +1,98 @@
+{% extends 'service/service_home.html' %}
+{% block content %}
+
+    <h2 class="category-header"><i>Edit Product:</i> "{{ product.name }}"</h2>
+
+    {% if success_message %}
+        <script>
+            window.onload = function () {
+                alert("{{ success_message }}");
+            };
+        </script>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Display previous image if available -->
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width: 200px; max-height: 200px;">
+        {% endif %}
+
+        <label for="image">New Image:</label>
+        <input type="file" name="image">
+
+        <label for="name">Name:</label>
+        <input type="text" name="name" value="{{ product.name }}" required>
+
+        <label for="brand">Brand:</label>
+        <input type="text" name="brand" value="{{ product.brand }}" required>
+
+        <label for="description">Description:</label>
+        <textarea name="description" rows="4" required>{{ product.description }}</textarea>
+
+        <label for="price">Price:</label>
+        <input type="text" name="price" value="{{ product.price }}" required>
+
+        <label for="stock">Stock:</label>
+        <input type="text" name="stock" value="{{ product.stock }}" required>
+
+        <label for="available">Available:</label>
+        <input type="checkbox" name="available" {% if product.available %}checked{% endif %}>
+
+        <label for="category">Category:</label>
+        <select name="category" required>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if category.id == product.category_id %}selected{% endif %}>{{ category.category }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="submit" value="Update Product">
+    </form>
+
+    <style>
+        /* Add this to your CSS stylesheet or in a <style> tag in the HTML head */
+        .category-header {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .success-message {
+            color: green;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        form {
+            width: 50%;
+            margin: 0 auto;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            margin-bottom: 10px;
+        }
+
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+{% endblock %}

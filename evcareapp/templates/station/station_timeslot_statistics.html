@@ -1,0 +1,91 @@
+{% extends 'station/station_home.html' %}
+{% block content %}
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Station Timeslot Statistics</h1>
+    <table>
+        <thead>
+            <tr>
+                {% comment %} <th>Station ID</th> {% endcomment %}
+                <th>Charger Type ID</th>
+                <th>Charger Type Name</th>
+                <th>Year</th>
+                <th>Month</th>
+                <th>Total Booked Timeslots</th>
+                <th>Total Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stat in statistics %}
+            <tr>
+                {% comment %} <td>{{ stat.station.name }}</td> {% endcomment %}
+                <td>{{ stat.chargertype_id }}</td>
+                <td>{{ stat.chargertype__chargertype }}</td>
+                <td>{{ stat.year }}</td>
+                <td>{{ stat.month_name }}</td>
+                <td>{{ stat.monthly_count }}</td>
+                <td>{{ stat.total_amount }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Overall Sum: {{ overall_sum }}</h2>
+
+    <h2>Month-wise Total Sum</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Month</th>
+                <th>Month-wise Total Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for month in monthwise_sum %}
+            <tr>
+                <td>{{ month.year }}</td>
+                <td>{{ month.month_name }}</td>
+                <td>{{ month.month_total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
+

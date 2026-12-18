@@ -1,0 +1,167 @@
+{% extends 'station/station_home.html' %}
+{% block content %}
+<style>
+    .ai-wrap { max-width: 1200px; margin: 30px auto 60px; padding: 0 15px; }
+    .ai-badge { display:inline-block; background:#0B2154; color:#fff; font-size:12px; padding:3px 10px; border-radius:20px; letter-spacing:.5px; }
+    .ai-card { background:#fff; border:1px solid #e6e6e6; border-radius:8px; padding:18px; height:100%; }
+    .ai-stat { font-size:28px; font-weight:700; color:#0B2154; line-height:1.1; }
+    .ai-stat small { font-size:13px; font-weight:400; color:#666; display:block; margin-top:4px; }
+    .ai-heat { border-collapse:separate; border-spacing:2px; width:100%; font-size:12px; }
+    .ai-heat th { background:#0B2154; color:#fff; padding:6px 4px; text-align:center; font-weight:500; white-space:nowrap; }
+    .ai-heat td { text-align:center; padding:5px 2px; border-radius:3px; min-width:44px; }
+    .ai-heat td.slot { text-align:right; padding-right:8px; color:#333; background:#f7f7f7; white-space:nowrap; }
+    .lvl-high { background:#d9534f; color:#fff; }
+    .lvl-medium { background:#f0ad4e; color:#222; }
+    .lvl-low { background:#bfe6c9; color:#14532d; }
+    .lvl-unknown { background:#eee; color:#999; }
+    .ai-bar { height:10px; background:#eee; border-radius:5px; overflow:hidden; }
+    .ai-bar span { display:block; height:100%; background:#08a12f; }
+    .ai-legend span { display:inline-block; padding:2px 10px; border-radius:3px; margin-right:6px; font-size:12px; }
+    .ai-table { width:100%; font-size:14px; }
+    .ai-table th { background:#f2f2f2; padding:8px; }
+    .ai-table td { padding:8px; border-top:1px solid #eee; }
+    .booked-dot { font-size:10px; }
+</style>
+
+<div class="ai-wrap">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+        <div>
+            <span class="ai-badge">AI PREDICTION</span>
+            <h2 class="mt-2 mb-0">Charging Demand Forecast</h2>
+            <p class="text-muted mb-0">{{ station.name }} &middot; predicted chance that each time slot gets booked</p>
+        </div>
+        <form method="get" class="d-flex flex-wrap gap-2 mt-3">
+            <select name="chargertype" class="form-select form-select-sm" style="width:auto">
+                <option value="">All charger types</option>
+                {% for c in chargertypes %}
+                <option value="{{ c.id }}" {% if c.id == selected_chargertype %}selected{% endif %}>{{ c.chargertype }} (&#8377;{{ c.price }})</option>
+                {% endfor %}
+            </select>
+            <select name="days" class="form-select form-select-sm" style="width:auto">
+                {% for d in day_options %}
+                <option value="{{ d }}" {% if d == days %}selected{% endif %}>Next {{ d }} days</option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-primary btn-sm px-3">Show</button>
+        </form>
+    </div>
+
+    {% if method == 'statistical' %}
+    <div class="alert alert-warning py-2">
+        The AI model has not been trained yet, so these numbers are a simple estimate from past bookings.
+        Ask the admin to train the model for better predictions.
+    </div>
+    {% endif %}
+
+    {% if not has_data %}
+    <div class="alert alert-info">
+        Add at least one charger type first (Charger types &rarr; ADD). The forecast is made per charger type.
+    </div>
+    {% else %}
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6"><div class="ai-card"><div class="ai-stat">{{ summary.total_expected_bookings }}<small>expected bookings (next {{ days }} days)</small></div></div></div>
+        <div class="col-md-3 col-6"><div class="ai-card"><div class="ai-stat">&#8377;{{ summary.total_expected_revenue_fmt }}<small>expected revenue</small></div></div></div>
+        <div class="col-md-3 col-6"><div class="ai-card"><div class="ai-stat">{{ summary.peak_hours.0.slot_label }}<small>busiest time ({{ summary.peak_hours.0.percent }}% chance)</small></div></div></div>
+        <div class="col-md-3 col-6"><div class="ai-card"><div class="ai-stat">{{ summary.quiet_hours.0.slot_label }}<small>quietest time ({{ summary.quiet_hours.0.percent }}% chance)</small></div></div></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="ai-card">
+                <h5>Peak hours</h5>
+                <table class="ai-table">
+                    {% for h in summary.peak_hours %}
+                    <tr><td style="width:120px">{{ h.slot_label }}</td>
+                        <td><div class="ai-bar"><span style="width:{{ h.percent }}%;background:#d9534f"></span></div></td>
+                        <td style="width:50px" class="text-end">{{ h.percent }}%</td></tr>
+                    {% endfor %}
+                </table>
+                <p class="text-muted small mb-0 mt-2">{{ summary.peak_hours.0.advice }}</p>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="ai-card">
+                <h5>Quiet hours</h5>
+                <table class="ai-table">
+                    {% for h in summary.quiet_hours %}
+                    <tr><td style="width:120px">{{ h.slot_label }}</td>
+                        <td><div class="ai-bar"><span style="width:{{ h.percent }}%"></span></div></td>
+                        <td style="width:50px" class="text-end">{{ h.percent }}%</td></tr>
+                    {% endfor %}
+                </table>
+                <p class="text-muted small mb-0 mt-2">{{ summary.quiet_hours.0.advice }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-card mb-4">
+        <h5>Day by day</h5>
+        <div class="table-responsive">
+        <table class="ai-table">
+            <thead><tr><th>Date</th><th>Expected bookings</th><th>Already booked</th><th>Expected revenue</th><th>Peak slot</th></tr></thead>
+            <tbody>
+            {% for d in summary.days %}
+            <tr>
+                <td>{{ d.date|date:"D, d M" }}</td>
+                <td>{{ d.expected_bookings }}</td>
+                <td>{{ d.already_booked }}</td>
+                <td>&#8377;{{ d.expected_revenue_fmt }}</td>
+                <td>{{ d.peak_slot }} ({{ d.peak_percent }}%)</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <div class="ai-card mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Demand heatmap</h5>
+            <div class="ai-legend small">
+                <span class="lvl-low">Low &lt;30%</span><span class="lvl-medium">Medium</span><span class="lvl-high">High &ge;65%</span>
+                <span style="padding:0">&#9679; = already booked</span>
+            </div>
+        </div>
+        <div class="table-responsive">
+        <table class="ai-heat">
+            <thead><tr><th>Time</th>{% for d in dates %}<th>{{ d|date:"D d" }}</th>{% endfor %}</tr></thead>
+            <tbody>
+            {% for line in grid %}
+            <tr>
+                <td class="slot">{{ line.slot_label }}</td>
+                {% for c in line.cells %}
+                <td class="lvl-{{ c.level }}" title="{{ c.percent }}% chance of booking">{% if c.percent is not None %}{{ c.percent }}%{% if c.booked %} <span class="booked-dot">&#9679;</span>{% endif %}{% else %}-{% endif %}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <div class="ai-card mb-4">
+        <h5>High-demand slots you have not opened yet</h5>
+        {% if to_open %}
+        <p class="text-muted small">These times are likely to be booked, but no slot exists for them yet. Open them in <a href="/station_add_timeslots/">Timeslots &rarr; ADD</a>. Showing {{ to_open|length }} of {{ to_open_count }}.</p>
+        <table class="ai-table">
+            <thead><tr><th>Date</th><th>Time</th><th>Charger</th><th>Chance</th></tr></thead>
+            <tbody>
+            {% for r in to_open %}
+            <tr><td>{{ r.date|date:"D, d M" }}</td><td>{{ r.slot_label }}</td><td>{{ r.chargertype }}</td><td><span class="badge lvl-high">{{ r.percent }}%</span></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted mb-0">All high-demand times are already open for booking.</p>
+        {% endif %}
+    </div>
+
+    {% if info %}
+    <p class="text-muted small">
+        Model trained {{ info.trained_at|slice:":10" }} on {{ info.rows }} past slots ({{ info.date_from }} to {{ info.date_to }}){% if info.metrics.accuracy %}; accuracy on recent unseen weeks: {% widthratio info.metrics.accuracy 1 100 %}%{% endif %}.
+    </p>
+    {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

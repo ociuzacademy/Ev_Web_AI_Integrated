@@ -1,0 +1,134 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+
+<style>
+    /* Add your custom styles here */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* .container {
+        max-width: 800px;
+        margin: 20px auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    } */
+
+    h2 {
+        color: #333;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+
+    .cancel-button {
+        background-color: #f44336;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+
+    .cancel-button:hover {
+        background-color: #d32f2f;
+    }
+
+    .back-button {
+        display: inline-block;
+        margin-top: 10px;
+        text-decoration: none;
+        padding: 8px 12px;
+        background-color: #555;
+        color: white;
+        border-radius: 3px;
+        text-align: center;
+        display: block;
+        width: 100px;
+        margin: 20px auto;
+    }
+</style>
+
+<div class="container">
+    <h2>My Service Bookings</h2>
+
+    {% if service_bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Service</th>
+                    <th>Service Type</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in service_bookings %}
+                    <tr>
+                        <td>{{booking.id}}</td>
+                        <td>{{ booking.service.name }}</td>
+                        <td>{{ booking.servicetype.servicetype }}</td>
+                        <td>{{ booking.date }}</td>
+                        <td>{{ booking.time }}</td>
+                        <td>{{ booking.status }}</td>
+                        <td>
+                            {% if booking.status == 'pending' %}
+                                    <a href="/user_cancel_service_bookings/{{booking.id}}/" class="btn btn-danger">Cancel</a>
+                                    <input type="hidden" name ="booking_id" value={{booking.id}}>
+                                {% else %}
+                                <!-- Add a placeholder or message for non-cancelable bookings -->
+                                N/A
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No service bookings available.</p>
+    {% endif %}
+
+    <a href="{% url 'user_home' %}" class="back-button">Back to Home</a>
+</div>
+
+<script>
+    function cancelBooking(bookingId) {
+        // Implement your cancel booking logic here
+        alert('Cancel Booking for ID: ' + bookingId);
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'delivery/delivery_home.html' %}
+
+{% block title %}
+    Delivered Orders
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <center>
+        <h2 class="my-4">Delivered Orders</h2></center><br><br>
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Delivered Orders: {{ delivered_count }}</h4>
+            </div>
+            <div class="col-md-6">
+                <h4>Undelivered Orders: {{ undelivered_count }}</h4>
+            </div>
+        </div>
+        
+        <!-- Additional content or styling here -->
+    </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'user/user_home.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h2>Payment Details</h2>
+
+        <div>
+            <p><strong>Station Name:</strong> {{ booking.station.name }}</p>
+            <p><strong>User Name:</strong> {{ booking.user.name }}</p>
+            <p><strong>Charger Type:</strong> {{ booking.chargertype }}</p>
+            <p><strong>Rate per Hour:</strong> {{ booking.price }}</p>
+            <p><strong>Time Slot:</strong> {{ booking.timeslot.timeslot }}</p>
+            <p><strong>Date:</strong> {{ booking.date }}</p>
+        </div>
+
+        <form method="post" action="/user_station_payment/{{booking.id}}/">
+            {% csrf_token %}
+            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+            
+            <!-- Add your payment-related form fields here -->
+            
+            <button type="submit" class="btn btn-primary mt-3">Proceed to Payment</button>
+        </form>
+    </div>
+{% endblock %}

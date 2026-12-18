@@ -1,0 +1,108 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+<style>
+    .ai-wrap { max-width: 1000px; margin: 30px auto 60px; padding: 0 15px; }
+    .ai-badge { display:inline-block; background:#0B2154; color:#fff; font-size:12px; padding:3px 10px; border-radius:20px; letter-spacing:.5px; }
+    .ai-card { background:#fff; border:1px solid #e6e6e6; border-radius:8px; padding:18px; }
+    .best-slot { border:2px solid #08a12f; border-radius:8px; padding:14px; text-align:center; height:100%; }
+    .best-slot .time { font-size:22px; font-weight:700; color:#0B2154; }
+    .lvl-high { background:#d9534f; color:#fff; }
+    .lvl-medium { background:#f0ad4e; color:#222; }
+    .lvl-low { background:#bfe6c9; color:#14532d; }
+    .ai-bar { height:12px; background:#eee; border-radius:6px; overflow:hidden; }
+    .ai-bar span { display:block; height:100%; }
+    .ai-table { width:100%; font-size:14px; }
+    .ai-table td, .ai-table th { padding:7px 8px; border-top:1px solid #eee; }
+    .ai-table th { background:#f2f2f2; border-top:0; }
+</style>
+
+<div class="ai-wrap">
+    <span class="ai-badge">AI PREDICTION</span>
+    <h2 class="mt-2">Best Time to Charge</h2>
+    <p class="text-muted">Our AI looks at past bookings to predict how busy each time slot will be, so you can pick a quiet time.</p>
+
+    <form method="get" class="ai-card row g-2 align-items-end mb-4 mx-0">
+        <div class="col-md-5">
+            <label class="form-label small mb-1">Station</label>
+            <select name="station" class="form-select" onchange="this.form.submit()">
+                {% for s in stations %}
+                <option value="{{ s.id }}" {% if station and s.id == station.id %}selected{% endif %}>{{ s.name }}{% if s.plc %} - {{ s.plc }}{% endif %}{% if s.distance is not None %} ({{ s.distance }} km){% endif %}</option>
+                {% empty %}
+                <option value="">No stations available</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Date</label>
+            <select name="date" class="form-select">
+                {% for d in date_options %}
+                <option value="{{ d|date:'Y-m-d' }}" {% if d == chosen_date %}selected{% endif %}>{{ d|date:"D, d M" }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1">Charger</label>
+            <select name="chargertype" class="form-select">
+                {% for c in chargertypes %}
+                <option value="{{ c.id }}" {% if c.id == selected_chargertype %}selected{% endif %}>{{ c.chargertype }} (&#8377;{{ c.price }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-1 d-grid">
+            <button class="btn btn-primary">Go</button>
+        </div>
+    </form>
+
+    {% if not station %}
+        <div class="alert alert-info">No approved stations yet.</div>
+    {% elif not chargertypes %}
+        <div class="alert alert-info">This station has not added any charger types yet.</div>
+    {% elif not rows %}
+        <div class="alert alert-info">No more time slots left for this day. Try another date.</div>
+    {% else %}
+
+    <h5>Recommended for you</h5>
+    {% if best %}
+    <div class="row g-3 mb-4">
+        {% for r in best %}
+        <div class="col-md-4">
+            <div class="best-slot">
+                <div class="small text-muted">{% if forloop.first %}Best choice{% else %}Also good{% endif %}</div>
+                <div class="time">{{ r.slot_label }}</div>
+                <div class="mb-2"><span class="badge lvl-{{ r.level }}">{{ r.level|capfirst }} demand &middot; {{ r.percent }}%</span></div>
+                <a href="/user_book_station/{{ station.id }}/" class="btn btn-primary btn-sm">Book now</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-warning">
+        No free slots are open for booking at this station on {{ chosen_date|date:"d M" }}.
+        {% if quiet_unopened %}Quiet times the station may still open: {% for r in quiet_unopened %}<strong>{{ r.slot_label }}</strong>{% if not forloop.last %}, {% endif %}{% endfor %}.{% endif %}
+    </div>
+    {% endif %}
+
+    {% if busiest %}
+    <p class="text-muted small">Busiest times to avoid: {% for r in busiest %}<strong>{{ r.slot_label }}</strong> ({{ r.percent }}%){% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+    {% endif %}
+
+    <div class="ai-card">
+        <h5>How busy will it be?</h5>
+        <table class="ai-table">
+            <thead><tr><th style="width:130px">Time</th><th>Predicted demand</th><th style="width:60px"></th><th style="width:130px">Slot</th></tr></thead>
+            <tbody>
+            {% for r in rows %}
+            <tr>
+                <td>{{ r.slot_label }}</td>
+                <td><div class="ai-bar"><span class="lvl-{{ r.level }}" style="width:{{ r.percent }}%"></span></div></td>
+                <td class="text-end">{{ r.percent }}%</td>
+                <td>{% if r.status == 'unbooked' %}<span class="text-success">Available</span>{% elif r.status == 'booked' %}<span class="text-danger">Booked</span>{% else %}<span class="text-muted">Not opened</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if method == 'statistical' %}<p class="text-muted small mt-2 mb-0">Estimate from past bookings (AI model not trained yet).</p>{% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

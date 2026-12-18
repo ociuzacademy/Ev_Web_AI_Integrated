@@ -1,0 +1,29 @@
+<!-- invest.html -->
+
+{% extends 'franchise/investor_home.html' %}
+{% block content %}
+    <div class="container">
+        <h1 class="text-center mb-4">Investment Form</h1>
+
+        <form method="post" action="" class="needs-validation" novalidate>
+            {% csrf_token %}
+
+            <!-- Amount input -->
+            
+            <div class="form-group">
+                <label for="amount">Amount to Invest:</label>
+                
+                <input type="number" name="amount" id="amount" class="form-control" style="width: 50%;" required>
+                </div>
+
+            <!-- Investment period input -->
+            <div class="form-group">
+                <label for="investment_period">Investment Period (in months):</label>
+                <input type="number" name="investment_period" id="investment_period" class="form-control" style="width: 50%;" required>
+            </div><br>
+
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary" style="width: 50%;">Submit</button>
+        </form>
+    </div><br><br><br><br><br><br>
+{% endblock %}

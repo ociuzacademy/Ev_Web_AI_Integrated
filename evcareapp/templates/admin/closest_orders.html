@@ -1,0 +1,89 @@
+{% extends 'admin/admin_home.html' %}
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h1 class="mb-5">Orders Closest to {{ delivery_boy.name }}'s Location</h1>
+        </div>
+        <br><br><br>
+        <div class="row g-4">
+            <div class="container-fluid py-5">
+                <div class="container">
+                    <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
+                    </div>
+                    <div class="row g-25">
+                        <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
+                            <div class="wow fadeIn" data-wow-delay="0.3s">
+                                {% if messages %}
+                                    {% for message in messages %}
+                                        <div class="alert alert-success" role="alert">
+                                            {{ message }}
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                                <form method="post" action="{% url 'admin_alloted_work' delivery_boy.id %}">
+                                    {% csrf_token %}
+                                    <table class="table" border="1" style="color: black;">
+                                        <thead>
+                                            <tr>
+                                                <th>Select</th>
+                                                <th>Order ID</th>
+                                                <th>User Name</th>
+                                                <th>Place</th>
+                                                <th>Address</th>
+                                                <th>Location</th>
+                                                <th>Product Name</th>
+                                                <th>Service Name</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for order_detail in order_details %}
+                                            <tr>
+                                                <td><input type="checkbox" name="selected_orders" value="{{ order_detail.order.id }}"></td>
+                                                <td>{{ order_detail.order.id }}</td>
+                                                <td>{{ order_detail.user_name }}</td>
+                                                <td>{{ order_detail.user_place }}</td>
+                                                <td>{{ order_detail.user_adrs }}</td>
+                                                <td>{{ order_detail.distance_km }} km</td>
+                                                <td>{{ order_detail.product.name }}</td>
+                                                <td>{{ order_detail.service.name }}</td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="5"><h5>Not Found...</h5></td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                    <button type="submit" class="btn btn-primary">Allot Selected Orders</button>
+                                </form>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        /* Set your desired background color here */
+    }
+
+    .table th, .table td {
+        border: 1px solid #75736c;
+        padding: 9px;
+        text-align: left;
+    }
+</style>
+
+
+
+
+
+{% endblock %}

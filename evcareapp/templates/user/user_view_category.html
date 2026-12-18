@@ -1,0 +1,100 @@
+{% extends 'user/user_home.html' %}
+
+{% block content %}
+<a href="/" class="btn btn-dark">Back</a>
+<h1 style="color: blue;"><b>Product Categories</b></h1>
+<div style="padding-left: 100px">
+  <div class="row mt-4"> <!-- Add mt-4 to give margin-top -->
+    {% for category in categories %}
+    <div class="col-md-3{% if forloop.first %} ml-4{% endif %}">
+      <div class="card mb-3" style="max-width: 14rem; margin-bottom: 20px; min-height: 100%;">
+        <div class="row g-0">
+          <div class="col-md-12">
+            {% if category.image %}
+            <img src="{{ category.image.url }}" alt="{{ category.category }} Image" class="img-thumbnail" style="max-width: 100%; height: auto;">
+            {% endif %}
+          </div>
+          <div class="col-md-12">
+            <div class="card-body d-flex flex-column justify-content-between" style="height: 100%;">
+              <h2 class="card-title">{{ category.category }}</h2>
+              <div class="col-md-12">
+              <div class="products-button">
+                <p class="card-text">
+                  <!-- Add Product button -->
+                  <a href="/user_view_products/{{category.id}}/" class="btn btn-secondary btn-sm"> Products</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+    {% if forloop.counter|divisibleby:4 and not forloop.last %}
+  </div>
+  <div class="row mt-4"> <!-- Add mt-4 to give margin-top -->
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  /* Button styles */
+  .btn {
+    padding: 10px 20px;
+    text-decoration: none;
+    margin-right: 10px;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .btn-dark {
+    background-color: #2c3e50;
+  }
+
+  .btn-success {
+    background-color: #27ae60;
+  }
+
+  .btn-danger {
+    background-color: #e74c3c;
+  }
+
+  .btn-primary {
+    background-color: #3498db;
+  }
+
+  /* Header text style */
+  h1 {
+    color: #3498db;
+  }
+
+  /* Card styles */
+  .card {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card-img-top {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+  }
+
+  /* Add this to your existing styles */
+  .products-button {
+    height: 100%;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+</style>
+{% endblock %}

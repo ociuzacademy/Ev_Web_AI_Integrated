@@ -1,0 +1,50 @@
+{% extends 'service/service_home.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Add Your Service Types</h2>
+
+    {% if alert_message %}
+        <div class="alert alert-warning" role="alert">
+            {{ alert_message }}
+        </div>
+    {% endif %}
+
+    <form method="post" action="" class="my-4">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="servicetype" class="form-label">new service type:</label>
+            <input type="text" name="servicetype" id="servicetype" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Add ServiceType</button>
+            <a href="javascript:history.go(-1);" class="btn btn-dark">Back</a>
+        </div>
+    </form>
+</div><br><br><br><br><br><br><br><br><br>
+
+<style>
+    body {
+        background-color: #f8f9fa; /* Set a light background color */
+    }
+
+    .container {
+        max-width: 600px;
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.8); /* Transparent white background for the form container */
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        color: #007bff; /* Blue heading color */
+    }
+
+    .alert {
+        margin-top: 20px;
+    }
+</style>
+
+{% endblock %}

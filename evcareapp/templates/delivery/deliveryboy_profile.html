@@ -1,0 +1,56 @@
+<!-- deliveryboy_profile.html -->
+{% extends 'delivery/delivery_home.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4">Profile</h1>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <img src="{{ delivery_boy.image.url }}" alt="{{ delivery_boy.name }}'s Image" class="img-fluid rounded-circle img-thumbnail">
+                        </div>
+                        
+                        <div class="col-md-8">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" value="{{ delivery_boy.name }}" readonly>
+                                <label for="name">Your Name</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" value="{{ delivery_boy.email }}" readonly>
+                                <label for="email">Your Email</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="licence_number" name="licence_number" placeholder="License Number" value="{{ delivery_boy.licence_number }}" readonly>
+                                <label for="licence_number">License Number</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="expiry_date" name="expiry_date" placeholder="Expiry Date" value="{{ delivery_boy.expiry_date|date:"F j, Y" }}" readonly>
+                                <label for="expiry_date">Expiry Date</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="insurance_info" name="insurance_info" placeholder="Insurance Info" value="{{ delivery_boy.insurance_info }}" readonly>
+                                <label for="insurance_info">Insurance Info</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="geographical_area" name="geographical_area" placeholder="Geographical Area" value="{{ delivery_boy.geographical_area }}" readonly>
+                                <label for="geographical_area">Geographical Area</label>
+                            </div>
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="location" name="location" placeholder="Location" value="{{ delivery_boy.location }}" readonly>
+                                <label for="location">Location</label>
+                            </div>
+                            <div class="mt-3">
+                                <a href="{% url 'edit_delivery_boy_profile' delivery_boy.id %}" class="btn btn-primary">Edit Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+<!-- In your templates/your_app/add_station_timeslot.html -->
+{% extends 'station/station_home.html' %}
+
+{% block content %}
+    <div class="container mt-4">
+        
+        <h2 class="mb-4">Add Station Timeslot</h2>
+        <form method="post" action="#" class="needs-validation" novalidate>
+            {% csrf_token %}
+            
+            <input type="hidden" value="{{ station.id }}" name="station">
+
+            <div class="form-group">
+                <label for="chargertype">Select Charger Type:</label>
+                <select name="chargertype" class="form-control" required>
+                    {% for chargertype in chargertypes %}
+                        <option value="{{ chargertype.id }}">{{ chargertype.chargertype }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Select Date:</label>
+                <input type="date" name="date" class="form-control" required id="dateInput">
+            </div>
+            
+            <script>
+                // Get the current date in the format "YYYY-MM-DD"
+                var currentDate = new Date().toISOString().split('T')[0];
+                
+                // Set the min attribute of the date input to the current date
+                document.getElementById('dateInput').min = currentDate;
+            </script>
+
+            <script>
+                document.getElementById('dateInput').valueAsDate = new Date();
+            </script>
+
+            <div class="form-group">
+                <label>Select Timeslots:</label>
+                <div class="row">
+                    {% for timeslot in timeslots %}
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input type="checkbox" name="timeslots" value="{{ timeslot.id }}" class="form-check-input" required checked>
+                                <label class="form-check-label">{{ timeslot.timeslot }}</label>
+                            </div>
+                        </div>
+                        {% if forloop.counter|divisibleby:4 and not forloop.last %}
+                            </div><div class="row">
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Timeslot</button>
+        </form>
+    </div>
+{% endblock %}

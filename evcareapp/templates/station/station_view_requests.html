@@ -1,0 +1,77 @@
+{% extends 'station/station_home.html' %}
+
+{% block content %}
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+            text-align: left;
+        }
+        td.message {
+            width: 40%;
+            word-wrap: break-word;
+        }
+        .more-text {
+            display: none;
+        }
+    </style>
+    <script>
+        function toggleMessage(id) {
+            var moreText = document.getElementById("more-" + id);
+            var moreBtn = document.getElementById("moreBtn-" + id);
+            var lessBtn = document.getElementById("lessBtn-" + id);
+
+            if (moreText.style.display === "none") {
+                moreText.style.display = "inline";
+                moreBtn.style.display = "none";
+                lessBtn.style.display = "inline";
+            } else {
+                moreText.style.display = "none";
+                moreBtn.style.display = "inline";
+                lessBtn.style.display = "none";
+            }
+        }
+    </script>
+
+    <h1>My Requests</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Investor Name</th>
+                <th>Investor Email</th>
+                <th>Request Date</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Actions</th> <!-- New column for actions -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for request in req %}
+            <tr>
+                <td>{{ request.franchise.name }}</td>
+                <td>{{ request.franchise.email }}</td>
+                <td>{{ request.timestamp }}</td>
+                <td class="message">
+                    {{ request.message|truncatewords:30 }}
+                    <span id="more-{{ forloop.counter }}" class="more-text">{{ request.message|slice:":30" }}</span>
+                    <a href="javascript:void(0);" id="moreBtn-{{ forloop.counter }}" onclick="toggleMessage('{{ forloop.counter }}')">more</a>
+                    <a href="javascript:void(0);" id="lessBtn-{{ forloop.counter }}" onclick="toggleMessage('{{ forloop.counter }}')" style="display:none;">less</a>
+                </td>
+                <td>{{ request.status }}</td>
+                <td>
+                    <a href="{% url 'station_approve_request' request.id %}" class="btn btn-success">Approve</a> |
+                    <a href="{% url 'station_reject_request' request.id %}" class="btn btn-danger">Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <!-- Include any JavaScript scripts or frameworks here -->
+{% endblock %}

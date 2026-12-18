@@ -1,0 +1,137 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+<style>
+   body {
+       font-family: 'Your Chosen Font', sans-serif;
+   }
+
+   .profile-container {
+       background-color: #f8f9fa;
+       padding: 50px;
+   }
+
+   .profile-card {
+       border: 1px solid #ddd;
+       border-radius: 10px;
+       box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+       padding: 20px;
+   }
+
+   h1 {
+       color: #007bff;
+   }
+
+   .form-floating {
+       margin-bottom: 20px;
+   }
+
+   .edit-button {
+       background-color: #28a745;
+       color: #fff;
+       transition: background-color 0.3s ease;
+       font-size: 14px; /* Adjust the font size as needed */
+   }
+
+   .edit-button:hover {
+       background-color: #218838;
+   }
+   /* Add this style to your existing styles */
+   .rounded-text-box {
+       border-radius: 50px; /* Adjust the border-radius as needed */
+   }
+   {% comment %} .border {
+    border: 2px solid #007bff; /* Adjust the border style as needed */
+} {% endcomment %}
+</style>
+
+<div class="container-xxl py-5 profile-container">
+    <div class="container profile-card text-center">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            
+            <h1 class="mb-5">My Profile</h1>
+        </div><br><br><br>
+        <div class="row g-4">
+            <div class="col-md-6 mx-auto"> <!-- Center the column -->
+                <div class="wow fadeInUp border rounded p-4" style=" border: 2px solid #007bff;" data-wow-delay="0.2s">
+                    <div class="d-flex justify-content-center">
+                        <img src='/static/img/pr.png' class="img-fluid rounded-circle mb-2" style="max-width: 100px; max-height: 150px; border-radius: 50%;">
+                    </div>
+                    <form action="" method="post" >
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            {% for i in data %}
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control rounded-text-box" id="name" name="name" placeholder="Your Name" value="{{ i.name }}" readonly>
+                                        <label for="name">Your Name</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control rounded-text-box" id="email" name="email" placeholder="Your Email" value="{{i.email}}" readonly>
+                                        <label for="email">Your Email</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control rounded-text-box" id="subject" name="phn" placeholder="Your Contact Number" value="{{i.phn}}" readonly>
+                                        <label for="subject">Contact Number</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control rounded-text-box" id="subject" name="adrs" placeholder="Your Address" value="{{i.adrs}}" readonly>
+                                        <label for="subject">Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control rounded-text-box" id="model" name="model" placeholder="Your Name" value="{{ i.v_model }}" readonly>
+                                        <label for="name">Your Vehicle Model</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control rounded-text-box" id="subject" name="plc" placeholder="Your Place" value="{{i.plc}} "readonly>
+                                        <label for="subject">Place</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control rounded-text-box" id="subject" name="gender" placeholder="Your Gender" value="{{i.gender}} "readonly>
+                                        <label for="subject">Gender</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-6">
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control rounded-text-box" id="subject" name="dob" placeholder="Your Date Of Birth" value="{{i.dob}}" readonly>
+                                        <label for="subject">Date Of Birth</label>
+                                    </div>
+                                </div>
+
+                                {% comment %} <div class="col-6">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control rounded-text-box" id="subject" name="pswd" placeholder="Your Password" value="{{i.pswd}}" readonly>
+                                        <label for="subject">Password</label>
+                                    </div>
+                                </div> {% endcomment %}
+
+                                <div class="col-12">
+                                    <a href="/user_edit_profile/?id={{i.id}}" class="btn btn-primary text-white py-2 edit-button">
+                                        Edit
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

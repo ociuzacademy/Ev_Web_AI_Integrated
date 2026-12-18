@@ -1,0 +1,51 @@
+{% extends 'delivery/delivery_home.html' %}
+
+{% block title %}
+    Allocated Work
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h2 class="my-4">Allocated Work</h2>
+                
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Order ID</th>
+                            <th scope="col">User Name</th>
+                            <th scope="col">Product Name</th>
+                            <th scope="col">Service Name</th>
+                            <th scope="col">Delivery Date</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for work in allotted_works %}
+                            <tr>
+                                <td>{{ work.order_id }}</td>
+                                <td>{{ work.order.user_id.name }}</td> <!-- Assuming user has a 'name' field -->
+                                <td>{{ work.order.product_id.name }}</td>
+                                <td>{{ work.order.product_id.service.name }}</td>
+                                <td>{{ work.delivery_date }}</td>
+                                <td>{{ work.delivery_status }}</td>
+                                <td>
+                                    {% if work.delivery_status != 'Delivered' %}
+                                        <a href="/delivery_status/{{ work.order_id }}/" class="btn btn-success">Delivered</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="8">No allocated work found.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+    </div>
+{% endblock %}

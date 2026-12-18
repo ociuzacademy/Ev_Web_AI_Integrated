@@ -1,0 +1,38 @@
+{% extends 'station/station_home.html' %}
+
+{% block content %}
+  <div class="container mt-5">
+    <h2 class="mb-4 text-center">Charger Types for {{ station.name }}</h2>
+
+    {% if chargertypes %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead style="background-color: black; color: white;">
+                <tr>
+                  <th>Type</th>
+                  <th>Price/session.</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+          <tbody>
+            {% for chargertype in chargertypes %}
+              <tr>
+                <td><strong>{{ chargertype.chargertype }}</strong></td>
+                <td>₹{{ chargertype.price }}</td>
+                <td>
+                    <a href="/station_edit_chargertype/{{chargertype.id}}/" class="btn btn-primary btn-sm">Update</a>
+                    <form method="post" action="{% url 'station_delete_chargertype' chargertype.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-dark btn-sm">Delete</button>
+                    </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-center">No charger types found for this station.</p>
+    {% endif %}
+  </div>
+{% endblock %}

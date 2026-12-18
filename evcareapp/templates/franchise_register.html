@@ -1,0 +1,113 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h1 class="mb-5">Franchise Registration</h1>
+        </div><br><br><br>
+        <div class="row justify-content-center"> <!-- Center the content horizontally -->
+            <div class="col-md-6">
+                <div class="wow fadeInUp" data-wow-delay="0.2s">
+                    <form action="/investor_register/" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            {% if error_message %}
+                                <p style="color: red;">{{ error_message }}</p>
+                            {% endif %}
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                                    <label for="name">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
+                                    <label for="email">Your Email</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" name="phn" placeholder=" Your Contact Number" required>
+                                    <label for="subject">Contact Number</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject"  name="adrs" placeholder="Your Address" required>
+                                    <label for="subject">Address</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="subject" name="plc" placeholder="Your Place" required>
+                                    <label for="subject">Place</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="password" class="form-control" id="subject"  name="pswd" placeholder="Your Password" required>
+                                    <label for="subject">Password</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <button class="btn btn-primary w-30 py-3" id="locButton" type="submit">Get Location</button>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="location"  name="location" placeholder="Your location" required>
+                                    <label for="subject">location</label>
+                                </div>
+                            </div>
+                            <!--
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="file" class="form-control" id="subject" name="image" placeholder="Your Place" required>
+                                    <label for="subject">Image</label>
+                                </div>
+                            </div>
+                            -->
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3" type="submit">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--
+{% if registration_success %}
+    <script>
+        // Display alert in a pop-up window
+        var message = "Registration successful";
+        alert(message);
+
+        // Redirect to the login page after clicking "OK"
+        window.location.href = "/login";
+    </script>
+{% endif %}
+-->
+<script>
+    const locButton = document.getElementById("locButton");
+    const locInput = document.getElementById("location");
+
+    locButton.addEventListener("click", function(event) {
+        event.preventDefault();
+        getLocation();
+    });
+
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(addInput);
+        } else {
+            locInput.value = "Geolocation is not supported by this browser.";
+        }
+    }
+
+    function addInput(position) {
+        locInput.value = position.coords.latitude + ", " + position.coords.longitude;
+    }
+</script>
+{% endblock%}

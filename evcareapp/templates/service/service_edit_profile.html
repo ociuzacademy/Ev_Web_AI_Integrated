@@ -1,0 +1,70 @@
+{% extends 'service/service_home.html' %}
+{% block content %}
+<div class="container-xxl py-5" style="background-color: #f8f9fa;">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h1 class="mb-5 display-4">Edit Profile</h1>
+        </div><br><br><br>
+        
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6 text-center mx-auto">
+                
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body">
+                        {% for i in data %}
+                        <img src="{{ i.image.url }}" class="img-fluid rounded-circle mx-auto d-block mb-2" alt="{{ x.name }}" style="max-width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+
+                        <form action="/service_edit_profile/" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" value="{{i.name}}" required>
+                                        <label for="name">Your Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" value="{{i.email}}" required>
+                                        <label for="email">Your Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="phn" name="phn" placeholder="Your Contact Number" value="{{i.phn}}" required>
+                                        <label for="phn">Contact Number</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="adrs" name="adrs" placeholder="Your Address" value="{{i.adrs}}" required>
+                                        <label for="adrs">Address</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="plc" name="plc" placeholder="Your Place" value="{{i.plc}}" required>
+                                        <label for="plc">Place</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="password" class="form-control" id="pswd" name="pswd" placeholder="Your Password" value="{{i.pswd}}" required>
+                                        <label for="pswd">Password</label>
+                                    </div>
+                                </div>
+                                <!-- Add other form fields similarly -->
+
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 py-3" type="submit" style="background-color: #007bff; border-color: #007bff;">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'station/station_home.html' %}
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h1 class="display-4 mb-4">My Profile</h1>
+        </div><br><br><br>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6 text-center bg-light p-4 rounded shadow">
+                
+                <img src="{{ data.image.url }}" class="img-fluid rounded-circle mx-auto d-block mb-2" alt="{{ x.name }}" style="max-width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+
+                    <form action="" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-transparent" id="name" name="name" placeholder="Your Name" value="{{data.name}}" readonly>
+                                    <label for="name">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control bg-transparent" id="email" name="email" placeholder="Your Email" value="{{data.email}}" readonly>
+                                    <label for="email">Your Email</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-transparent" id="phn" name="phn" placeholder="Your Contact Number" value="{{data.phn}}" readonly>
+                                    <label for="phn">Contact Number</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-transparent" id="adrs" name="adrs" placeholder="Your Address" value="{{data.adrs}}" readonly>
+                                    <label for="adrs">Address</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control bg-transparent" id="plc" name="plc" placeholder="Your Place" value="{{data.plc}}" readonly>
+                                    <label for="plc">Place</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                    <input type="password" class="form-control bg-transparent" id="pswd" name="pswd" placeholder="Your Password" value="{{data.pswd}}" readonly>
+                                    <label for="pswd">Password</label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control rounded-3" id="profit" name="profit" placeholder="Your Profit" value="{{profit_data.profit_percentage}}%" readonly>
+                                    <label for="profit">My Profit</label>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 mt-4">
+                                <a href="/station_edit_profile/?id={{data.id}}" class="btn btn-primary text-white">
+                                    Edit Profile
+                                </a>
+                                <a href="/station_add_stocks/" class="btn btn-success text-white">
+                                    Resources
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+              
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

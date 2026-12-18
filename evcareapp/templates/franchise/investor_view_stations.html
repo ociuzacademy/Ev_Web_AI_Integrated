@@ -1,0 +1,97 @@
+{% extends 'franchise/investor_home.html' %}
+{% block content %}
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h1 class="mb-5">Station Details</h1>
+        </div><br><br><br>
+        <div class="row g-4">
+            <div class="container-fluid py-5">
+                <div class="container">
+                    <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                        <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
+                    </div>
+                    <div class="row g-25">
+                        <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
+                            <div class="wow fadeIn" data-wow-delay="0.3s">
+                                <form action="" method="post">
+                                    {% csrf_token %}
+                                    <table class="table table-bordered table-striped" style="color: black;">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Sl.No.</th>
+                                                <th>Image</th>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Address</th>
+                                                <th>Contact Number</th>
+                                                <th>Place</th>
+                                                <th>Profit percentage</th>
+                                                <th>Action</th>
+                                                <th><th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for x in data %}
+                                                <tr>
+                                                    <td>{{ forloop.counter }}</td>
+                                                    <td><img src="{{ x.image.url }}" style="height: 150px; width: 300px;" alt="Image"></td>
+                                                    <td>{{ x.name }}</td>
+                                                    <td>{{ x.email }}</td>
+                                                    <td>{{ x.adrs }}</td>
+                                                    <td>{{ x.phn }}</td>
+                                                    <td>{{ x.plc }}</td>
+                                                    <td> {{ x.latest_profit }}%</td>
+ 
+                                                    <td><a href="/invest/{{x.id}}/" class="btn btn-success"> INVEST</td>
+                                                        {% comment %} <a href="/investor_viewmore_stations/{{x.id}}/" class="btn btn-primary">Sales</a>
+                                                    <a href="/investor_view_stationdetails/{{x.id}}/" class="btn btn-success">View More</a></td> {% endcomment %}
+                                                    <td><a href="/station_viewmore/{{x.id}}/">View More</a></td>
+                                                    <td><a class="btn btn-dangerf" href="/delete_station/{{x.id}}/">Remove</a></td>
+
+                                                </tr>
+                                            {% empty %}
+                                                <tr>
+                                                    <td colspan="8"><h5 class="text-center">Not Found...</h5></td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody> 
+                                    </table>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .table {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .table th, .table td {
+        border: 1px solid #75736c;
+        padding: 10px;
+        text-align: left;
+    }
+
+    .table th {
+        background-color: #343a40;
+        color: white;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    /* Add any additional styling as needed */
+</style>
+{% endblock %}

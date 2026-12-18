@@ -1,0 +1,41 @@
+<!-- templates/station/view_investments.html -->
+
+{% extends 'station/station_home.html' %}
+{% block content %}
+
+    <div class="container mt-5">
+        <h1 class="mb-4">Investments</h1>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Investor</th>
+                        <th>Investor Email</th>
+                        <th>Investor Place</th>
+                        <th>Station</th>
+                        <th>Amount</th>
+                        <th>Time Period</th>
+                        <th>Date</th>
+                        {% comment %} <th>Payment Status</th> {% endcomment %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for investment in investments %}
+                        <tr>
+                            <td>{{ investment.investor.name }}</td>
+                            <td>{{ investment.investor.email }}</td>
+                            <td>{{ investment.investor.plc }}</td>
+                            <td>{{ investment.station.name }}</td>
+                            <td>{{ investment.amount }}</td>
+                            <td>{{ investment.time_period }} months</td>
+                            <td>{{ investment.date }}</td>
+                            {% comment %} <td>{{ investment.pay_status }}</td> {% endcomment %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+{% endblock %}

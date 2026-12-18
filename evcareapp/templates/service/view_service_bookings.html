@@ -1,0 +1,49 @@
+<!-- service/view_service_bookings.html -->
+
+{% extends 'service/service_home.html' %}
+{% block content %}
+  <div class="container mt-5">
+    <h1 class="mb-4">Pending Service Bookings</h1>
+
+    {% if pending_bookings %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="thead-dark">
+            <tr>
+              <th>ID</th>
+              <th>User Name</th>
+              <th>Service Name</th>
+              <th>Service Type</th>
+              <th>Vehicle Type</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th></th>
+              <th></th>
+              <!-- Add more columns based on your tbl_service_booking model fields -->
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in pending_bookings %}
+              <tr>
+                <td>{{ booking.id }}</td>
+                <td>{{ booking.user.name }}</td>
+                <td>{{ booking.service.name }}</td>
+                <td>{{ booking.servicetype.servicetype }}</td>
+                <td>{{ booking.vehicle_type }}</td>
+                <td>{{ booking.date }}</td>
+                <td>{{ booking.time }}</td>
+                <td><a href="/service_approve/{{booking.id}}/" class="btn btn-success">Approve</a></td>
+                <td><a href="/service_reject/{{booking.id}}/" class="btn btn-secondary">Reject</a></td>
+                {% comment %} <td>{{ booking.status }}</td>
+                <td>{{ booking.service_status }}</td> {% endcomment %}
+                <!-- Add more columns based on your tbl_service_booking model fields -->
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted">No pending service bookings.</p>
+    {% endif %}
+  </div>
+{% endblock %}

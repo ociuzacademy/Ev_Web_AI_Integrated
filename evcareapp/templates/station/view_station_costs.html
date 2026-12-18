@@ -1,0 +1,32 @@
+{% extends 'station/station_home.html' %}
+
+{% block content %}
+  <div class="container mt-5">
+    <h2 class="mb-4">Station Costs - {{ station.name }}</h2>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Month</th>
+          <th>Electricity Cost</th>
+          <th>Maintenance Cost</th>
+          <th>Operational Cost</th>
+          <th>Other Expenses</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cost in station_costs %}
+          <tr>
+            <td>{{ cost.year }}</td>
+            <td>{{ cost.month }}</td>
+            <td>₹{{ cost.electricity_cost|floatformat:2 }}</td>
+            <td>₹{{ cost.maintenance_cost|floatformat:2 }}</td>
+            <td>₹{{ cost.operational_cost|floatformat:2 }}</td>
+            <td>₹{{ cost.other_expenses|floatformat:2 }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'user/user_home.html' %}
+
+{% block content %}
+  <div class="product-details-container">
+    <h2 class="product-title">{{ product.name }} Details</h2>
+
+    <div class="product-details">
+      <img src="{% if product.image %}{{ product.image.url }}{% else %}/static/img/no_image.png{% endif %}" alt="{{ product.name }}" class="product-thumbnail">
+      <p><strong>Brand:</strong> {{ product.brand }}</p>
+      <p><strong>Seller:</strong> {{ product.seller.name }}</p>
+      <p><strong>Price:</strong> ${{ product.price }}</p>
+      <p><strong>Stock:</strong> {{ product.stock }}</p>
+      <p><strong>Description:</strong> {{ product.description }}</p>
+      <!-- Add more details here if needed -->
+    </div>
+
+    <button class="back-button" onclick="goBack()">Back</button>
+  </div>
+
+  <style>
+    /* Add your custom styles here */
+
+    body {
+      border: 2px solid #007bff; /* Adjust border properties as needed */
+    }
+
+    .product-details-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-title {
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    .product-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-thumbnail {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain; /* Adjust 'contain' or 'cover' based on your preference */
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin: 5px 0;
+    }
+
+    .back-button {
+      background-color: #007bff;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Add more specific styles as needed */
+  </style>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+{% endblock %}

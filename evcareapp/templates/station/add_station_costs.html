@@ -1,0 +1,62 @@
+{% extends 'station/station_home.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Add Station Cost</h2>
+
+    <form method="post" action="{% url 'add_station_costs' %}" class="needs-validation" novalidate>
+        {% csrf_token %}
+
+        <div class="row g-3">
+            <div class="col-6">
+                <label for="year">Year:</label>
+                <input type="number" id="year" name="year" class="form-control" required>
+                <div class="invalid-feedback">Please provide a valid year.</div>
+            </div>
+
+            <div class="col-6">
+                <label for="month">Month:</label>
+                <input type="text" id="month" name="month" class="form-control" required>
+                <div class="invalid-feedback">Please provide a valid month.</div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-6">
+                <label for="electricity_cost">Electricity Cost:</label>
+                <input type="number" id="electricity_cost" name="electricity_cost" step="0.01" class="form-control"
+                    required>
+                <div class="invalid-feedback">Please provide a valid cost.</div>
+            </div>
+
+            <div class="col-6">
+                <label for="maintenance_cost">Maintenance Cost:</label>
+                <input type="number" id="maintenance_cost" name="maintenance_cost" step="0.01" class="form-control"
+                    required>
+                <div class="invalid-feedback">Please provide a valid cost.</div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-6">
+                <label for="operational_cost">Operational Cost:</label>
+                <input type="number" id="operational_cost" name="operational_cost" step="0.01" class="form-control"
+                    required>
+                <div class="invalid-feedback">Please provide a valid cost.</div>
+            </div>
+
+            <div class="col-6">
+                <label for="other_expenses">Other Expenses:</label>
+                <input type="number" id="other_expenses" name="other_expenses" step="0.01" class="form-control">
+            </div>
+        </div><br>
+
+        <div class="text-right">
+          <button type="submit" class="btn btn-primary">Submit</button><span> <a href="/view_station_costs/{{station}}/" class="btn btn-warning">view all</a></span>
+      </div><br>
+      
+       
+    
+    </form>
+</div>
+{% endblock %}
